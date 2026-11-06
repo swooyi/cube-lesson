@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-27",
+  "method": "Chromium viewport screencast to Canvas MediaRecorder",
+  "targetFps": 30,
+  "audio": false,
+  "case": "middle-right",
+  "moveDurationMs": 600,
+  "capturedFrames": 147,
+  "playback": {
+    "width": 1920,
+    "height": 1080,
+    "currentTime": 1.0587,
+    "decodedFrames": 34
+  },
+  "notes": "타이밍·하단 여백 검토용 무음 녹화. 실제 마이크/OBS/유튜브 업로드는 미검증."
+}

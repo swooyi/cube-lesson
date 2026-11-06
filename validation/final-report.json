@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-27",
+  "highlights": [
+    1,
+    2,
+    3
+  ],
+  "httpServer": "PASS",
+  "fontFailure": "PASS",
+  "sourceDownloads": {
+    "svg": "PASS",
+    "png": {
+      "width": 1503,
+      "height": 1600
+    }
+  },
+  "copied": [
+    {
+      "file": "cube-engine.js",
+      "sha256": "8d70270cfcfaf74b0e48dde220180bcf49ff4df40106ff9582f7acc50024c335"
+    },
+    {
+      "file": "cube-simulator-model.js",
+      "sha256": "7dad865eeeaf94d7ac3a227bd401f65658c9027a9408c275fcc189be6f40dcc5"
+    }
+  ]
+}

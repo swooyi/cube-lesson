@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "application": "nxnxn-image-generator",
+  "puzzle": "NxNxN",
+  "description": "image: 현재 크기의 스티커 색과 공식, 팔레트 및 3D/LL 시점. simulator: 진행 단계와 3D 관찰 방향. 재생은 정지 상태로 복원됩니다.",
+  "image": {
+    "size": 3,
+    "base": {
+      "U0": "#2c2d2d",
+      "U1": "#2c2d2d",
+      "U2": "#2c2d2d",
+      "U3": "#2c2d2d",
+      "U4": "#fff100",
+      "U5": "#2c2d2d",
+      "U6": "#2c2d2d",
+      "U7": "#2c2d2d",
+      "U8": "#2c2d2d",
+      "R0": "#2c2d2d",
+      "R1": "#2c2d2d",
+      "R2": "#2c2d2d",
+      "R3": "#2c2d2d",
+      "R4": "#2c2d2d",
+      "R5": "#2c2d2d",
+      "R6": "#2c2d2d",
+      "R7": "#ff0d00",
+      "R8": "#2c2d2d",
+      "F0": "#2c2d2d",
+      "F1": "#2c2d2d",
+      "F2": "#2c2d2d",
+      "F3": "#2c2d2d",
+      "F4": "#2c2d2d",
+      "F5": "#2c2d2d",
+      "F6": "#2c2d2d",
+      "F7": "#1265ff",
+      "F8": "#2c2d2d",
+      "D0": "#2c2d2d",
+      "D1": "#ffffff",
+      "D2": "#2c2d2d",
+      "D3": "#ffffff",
+      "D4": "#ffffff",
+      "D5": "#ffffff",
+      "D6": "#2c2d2d",
+      "D7": "#ffffff",
+      "D8": "#2c2d2d",
+      "L0": "#2c2d2d",
+      "L1": "#2c2d2d",
+      "L2": "#2c2d2d",
+      "L3": "#2c2d2d",
+      "L4": "#2c2d2d",
+      "L5": "#2c2d2d",
+      "L6": "#2c2d2d",
+      "L7": "#ff981c",
+      "L8": "#2c2d2d",
+      "B0": "#2c2d2d",
+      "B1": "#2c2d2d",
+      "B2": "#2c2d2d",
+      "B3": "#2c2d2d",
+      "B4": "#2c2d2d",
+      "B5": "#2c2d2d",
+      "B6": "#2c2d2d",
+      "B7": "#67e000",
+      "B8": "#2c2d2d"
+    },
+    "notation": "R2 B2 F2 L2",
+    "mode": "setup",
+    "orientations": {
+      "3d": [
+        {
+          "move": "y",
+          "turns": 1
+        },
+        {
+          "move": "y",
+          "turns": 3
+        },
+        {
+          "move": "y",
+          "turns": 3
+        },
+        {
+          "move": "y",
+          "turns": 3
+        },
+        {
+          "move": "y",
+          "turns": 3
+        },
+        {
+          "move": "y",
+          "turns": 1
+        },
+        {
+          "move": "y",
+          "turns": 1
+        },
+        {
+          "move": "y",
+          "turns": 1
+        },
+        {
+          "move": "y",
+          "turns": 1
+        }
+      ],
+      "ll": []
+    },
+    "labels": false,
+    "faceSymbols": false,
+    "showBackFaces": true,
+    "singleView": "both",
+    "batchView": "both",
+    "colorOrigin": null,
+    "palette": {
+      "U": "#ffffff",
+      "R": "#ff0d00",
+      "F": "#67e000",
+      "D": "#fff100",
+      "L": "#ff981c",
+      "B": "#1265ff",
+      "Blank": "#2c2d2d"
+    }
+  },
+  "selectedPaletteName": "Blank",
+  "controls": {
+    "save-filename": "nxnxn",
+    "batch-json": "",
+    "batch-format": "png",
+    "cube-sim-speed": "600",
+    "cube-sim-paint": true
+  },
+  "tab": "simulator",
+  "simulator": {
+    "index": 4,
+    "yaw": -2.353398163397449,
+    "pitch": 0.5683980920045488,
+    "zoom": 1,
+    "basis": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  }
+}

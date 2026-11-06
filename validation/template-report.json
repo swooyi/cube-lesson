@@ -1,0 +1,10 @@
+{
+  "font": true,
+  "screenOverflow": [],
+  "printFit": true,
+  "pdfPages": {
+    "step1": 1,
+    "all": 11
+  },
+  "errors": []
+}

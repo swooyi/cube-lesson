@@ -1,0 +1,9 @@
+node_modules/
+tmp/
+.env
+.env.*
+!.env.example
+validation/*.png
+validation/*.webm
+validation/*.mp4
+validation/*.pdf

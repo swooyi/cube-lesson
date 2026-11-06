@@ -1,0 +1,871 @@
+[
+  {
+    "id": "notation-u",
+    "stage": 0,
+    "label": "U · 윗면 90°",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "",
+    "algorithm": "U",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "그림과 같은 방향으로 잡고 공식을 실행하세요.",
+    "expected": "윗면만 시계 방향 90°",
+    "preserve": [],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U"
+    ]
+  },
+  {
+    "id": "notation-prime",
+    "stage": 0,
+    "label": "U′ · 반시계 90°",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "",
+    "algorithm": "U'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "그림과 같은 방향으로 잡고 공식을 실행하세요.",
+    "expected": "윗면만 반시계 방향 90°",
+    "preserve": [],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U'"
+    ]
+  },
+  {
+    "id": "notation-double",
+    "stage": 0,
+    "label": "U2 · 180°",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "",
+    "algorithm": "U2",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "그림과 같은 방향으로 잡고 공식을 실행하세요.",
+    "expected": "윗면만 180°",
+    "preserve": [],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U2"
+    ]
+  },
+  {
+    "id": "notation-r",
+    "stage": 0,
+    "label": "R · 오른쪽 면",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "",
+    "algorithm": "R",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "그림과 같은 방향으로 잡고 공식을 실행하세요.",
+    "expected": "오른쪽 면만 시계 방향 90°",
+    "preserve": [],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R"
+    ]
+  },
+  {
+    "id": "notation-f",
+    "stage": 0,
+    "label": "F · 앞면",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "",
+    "algorithm": "F",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "그림과 같은 방향으로 잡고 공식을 실행하세요.",
+    "expected": "앞면만 시계 방향 90°",
+    "preserve": [],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "F"
+    ]
+  },
+  {
+    "id": "white-cross",
+    "stage": 1,
+    "label": "마지막 흰 엣지",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-up",
+    "mode": "setup",
+    "setup": "F2",
+    "algorithm": "F2",
+    "up": "흰색",
+    "front": "초록색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "흰 엣지를 앞쪽에 두고 F2로 올립니다.",
+    "expected": "흰 십자가와 네 옆면 센터 정렬",
+    "preserve": [],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "baseUp": true,
+    "groups": [
+      "F2"
+    ]
+  },
+  {
+    "id": "flip",
+    "stage": 1,
+    "label": "큐브 전체 뒤집기",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-up",
+    "mode": "setup",
+    "setup": "",
+    "algorithm": "x2",
+    "up": "흰색",
+    "front": "초록색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "오른쪽 면 회전축으로 큐브 전체를 180° 돌려 잡습니다.",
+    "expected": "위 노란색 · 아래 흰색 · 앞 파란색",
+    "preserve": [],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "baseUp": true,
+    "groups": [
+      "x2"
+    ]
+  },
+  {
+    "id": "corner-right",
+    "stage": 2,
+    "label": "흰색이 오른쪽",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U' R'",
+    "algorithm": "R U R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "목표 코너를 앞·오른쪽 위에 놓습니다. 흰 스티커는 오른쪽입니다.",
+    "expected": "옆면까지 맞는 흰 1층",
+    "preserve": [
+      "whiteCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R'"
+    ]
+  },
+  {
+    "id": "corner-front",
+    "stage": 2,
+    "label": "흰색이 앞쪽",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U R' U'",
+    "algorithm": "U R U' R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "목표 코너를 앞·오른쪽 위에 놓습니다. 흰 스티커는 앞쪽입니다.",
+    "expected": "옆면까지 맞는 흰 1층",
+    "preserve": [
+      "whiteCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U R U' R'"
+    ]
+  },
+  {
+    "id": "corner-up",
+    "stage": 2,
+    "label": "흰색이 위쪽",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U' R' U R U2 R'",
+    "algorithm": "R U2 R' U' R U R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "흰색이 위인 코너는 앞·오른쪽 위에서 시작합니다.",
+    "expected": "옆면까지 맞는 흰 1층",
+    "preserve": [
+      "whiteCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U2 R' U' R U R'"
+    ]
+  },
+  {
+    "id": "middle-right",
+    "stage": 3,
+    "label": "오른쪽으로 넣기",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "F' U' F U R U R' U'",
+    "algorithm": "U R U' R' U' F' U F",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "앞쪽 윗엣지의 파란 스티커를 파란 센터에 맞춥니다. 위쪽 빨강은 오른쪽 자리로 갑니다.",
+    "expected": "흰 1층과 2층 엣지 정렬",
+    "preserve": [
+      "firstLayer"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U R U' R' U' F' U F"
+    ]
+  },
+  {
+    "id": "middle-left",
+    "stage": 3,
+    "label": "왼쪽으로 넣기",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "F U F' U' L' U' L U",
+    "algorithm": "U' L' U L U F U' F'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "앞쪽 윗엣지의 파란 스티커를 파란 센터에 맞춥니다. 위쪽 주황은 왼쪽 자리로 갑니다.",
+    "expected": "흰 1층과 2층 엣지 정렬",
+    "preserve": [
+      "firstLayer"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U' L' U L U F U' F'"
+    ]
+  },
+  {
+    "id": "middle-out",
+    "stage": 3,
+    "label": "잘못 낀 엣지 꺼내기",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "U R U' R' U' F' U F U R U' R' U' F' U F U' L' U L U F U' F' U R U' R' U' F' U F",
+    "algorithm": "U R U' R' U' F' U F",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "앞·오른쪽의 뒤집힌 엣지에 다른 윗엣지를 넣어 꺼냅니다. 그다음 윗면을 정렬해 다시 넣습니다.",
+    "expected": "목표 엣지가 윗층으로 나옴 · 1층 유지",
+    "preserve": [
+      "firstLayer"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "ejection": true,
+    "groups": [
+      "U R U' R' U' F' U F"
+    ]
+  },
+  {
+    "id": "yellow-cross-0",
+    "stage": 4,
+    "label": "일자",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "F U R U' R' F'",
+    "algorithm": "F R U R' U' F'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면 그림의 노란 엣지 위치와 앞(F) 표시를 맞춥니다. 공식 묶음 사이의 U 정렬도 그대로 따라갑니다.",
+    "expected": "노란 십자가 · 아래 두 층 유지",
+    "preserve": [
+      "f2l"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "F R U R' U' F'"
+    ]
+  },
+  {
+    "id": "yellow-cross-1",
+    "stage": 4,
+    "label": "ㄱ자",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "F U R U' R' F' F U R U' R' F'",
+    "algorithm": "F R U R' U' F' F R U R' U' F'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면 그림의 노란 엣지 위치와 앞(F) 표시를 맞춥니다. 공식 묶음 사이의 U 정렬도 그대로 따라갑니다.",
+    "expected": "노란 십자가 · 아래 두 층 유지",
+    "preserve": [
+      "f2l"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "F R U R' U' F'",
+      "F R U R' U' F'"
+    ]
+  },
+  {
+    "id": "yellow-cross-2",
+    "stage": 4,
+    "label": "점",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "F U R U' R' F' U' F U R U' R' F' F U R U' R' F'",
+    "algorithm": "F R U R' U' F' F R U R' U' F' U F R U R' U' F'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면 그림의 노란 엣지 위치와 앞(F) 표시를 맞춥니다. 공식 묶음 사이의 U 정렬도 그대로 따라갑니다.",
+    "expected": "노란 십자가 · 아래 두 층 유지",
+    "preserve": [
+      "f2l"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "F R U R' U' F'",
+      "F R U R' U' F'",
+      "U",
+      "F R U R' U' F'"
+    ]
+  },
+  {
+    "id": "yellow-face-0",
+    "stage": 5,
+    "label": "1개 코너 위 · 유형 1",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U2 R' U' R U' R'",
+    "algorithm": "R U R' U R U2 R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면과 옆면의 노란 스티커를 그림과 똑같이 잡습니다. 같은 7수 공식과 U 정렬을 묶음별로 실행합니다.",
+    "expected": "노란 면 완성 · 코너 위치는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U R U2 R'"
+    ]
+  },
+  {
+    "id": "yellow-face-1",
+    "stage": 5,
+    "label": "0개 코너 위 · 유형 2",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U2 R' U' R U' R' R U2 R' U' R U' R'",
+    "algorithm": "R U R' U R U2 R' R U R' U R U2 R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면과 옆면의 노란 스티커를 그림과 똑같이 잡습니다. 같은 7수 공식과 U 정렬을 묶음별로 실행합니다.",
+    "expected": "노란 면 완성 · 코너 위치는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U R U2 R'",
+      "R U R' U R U2 R'"
+    ]
+  },
+  {
+    "id": "yellow-face-2",
+    "stage": 5,
+    "label": "0개 코너 위 · 유형 3",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U2 R' U' R U' R' U' R U2 R' U' R U' R'",
+    "algorithm": "R U R' U R U2 R' U R U R' U R U2 R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면과 옆면의 노란 스티커를 그림과 똑같이 잡습니다. 같은 7수 공식과 U 정렬을 묶음별로 실행합니다.",
+    "expected": "노란 면 완성 · 코너 위치는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U R U2 R'",
+      "U",
+      "R U R' U R U2 R'"
+    ]
+  },
+  {
+    "id": "yellow-face-3",
+    "stage": 5,
+    "label": "2개 코너 위 · 유형 4",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U2 R' U' R U' R' R U2 R' U' R U' R' R U2 R' U' R U' R'",
+    "algorithm": "R U R' U R U2 R' R U R' U R U2 R' R U R' U R U2 R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면과 옆면의 노란 스티커를 그림과 똑같이 잡습니다. 같은 7수 공식과 U 정렬을 묶음별로 실행합니다.",
+    "expected": "노란 면 완성 · 코너 위치는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U R U2 R'",
+      "R U R' U R U2 R'",
+      "R U R' U R U2 R'"
+    ]
+  },
+  {
+    "id": "yellow-face-4",
+    "stage": 5,
+    "label": "1개 코너 위 · 유형 5",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U2 R' U' R U' R' U' U' R U2 R' U' R U' R'",
+    "algorithm": "R U R' U R U2 R' U U R U R' U R U2 R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면과 옆면의 노란 스티커를 그림과 똑같이 잡습니다. 같은 7수 공식과 U 정렬을 묶음별로 실행합니다.",
+    "expected": "노란 면 완성 · 코너 위치는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U R U2 R'",
+      "U U",
+      "R U R' U R U2 R'"
+    ]
+  },
+  {
+    "id": "yellow-face-5",
+    "stage": 5,
+    "label": "2개 코너 위 · 유형 6",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U2 R' U' R U' R' U' R U2 R' U' R U' R' R U2 R' U' R U' R' R U2 R' U' R U' R'",
+    "algorithm": "R U R' U R U2 R' R U R' U R U2 R' R U R' U R U2 R' U R U R' U R U2 R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면과 옆면의 노란 스티커를 그림과 똑같이 잡습니다. 같은 7수 공식과 U 정렬을 묶음별로 실행합니다.",
+    "expected": "노란 면 완성 · 코너 위치는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U R U2 R'",
+      "R U R' U R U2 R'",
+      "R U R' U R U2 R'",
+      "U",
+      "R U R' U R U2 R'"
+    ]
+  },
+  {
+    "id": "yellow-face-6",
+    "stage": 5,
+    "label": "2개 코너 위 · 유형 7",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R U2 R' U' R U' R' R U2 R' U' R U' R' R U2 R' U' R U' R' U' R U2 R' U' R U' R'",
+    "algorithm": "R U R' U R U2 R' U R U R' U R U2 R' R U R' U R U2 R' R U R' U R U2 R'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "윗면과 옆면의 노란 스티커를 그림과 똑같이 잡습니다. 같은 7수 공식과 U 정렬을 묶음별로 실행합니다.",
+    "expected": "노란 면 완성 · 코너 위치는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowCross"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U R U2 R'",
+      "U",
+      "R U R' U R U2 R'",
+      "R U R' U R U2 R'",
+      "R U R' U R U2 R'"
+    ]
+  },
+  {
+    "id": "corner-perm-0",
+    "stage": 6,
+    "label": "색쌍 있음 · 유형 1",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "F R U' R' U R U R2 F' R U R U' R'",
+    "algorithm": "R U R' U' R' F R2 U' R' U' R U R' F'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "맞는 코너 색쌍을 U 정렬로 왼쪽에 둡니다. 없으면 한 번 실행 후 다시 찾습니다. 끝에는 센터와도 정렬합니다.",
+    "expected": "네 코너의 위치 정렬 · 엣지는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowFace"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U' R' F R2 U' R' U' R U R' F'"
+    ]
+  },
+  {
+    "id": "corner-perm-1",
+    "stage": 6,
+    "label": "색쌍 있음 · 유형 2",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "U' F R U' R' U R U R2 F' R U R U' R'",
+    "algorithm": "R U R' U' R' F R2 U' R' U' R U R' F' U",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "맞는 코너 색쌍을 U 정렬로 왼쪽에 둡니다. 없으면 한 번 실행 후 다시 찾습니다. 끝에는 센터와도 정렬합니다.",
+    "expected": "네 코너의 위치 정렬 · 엣지는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowFace"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U' R' F R2 U' R' U' R U R' F'",
+      "U"
+    ]
+  },
+  {
+    "id": "corner-perm-2",
+    "stage": 6,
+    "label": "색쌍 있음 · 유형 3",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "U' U' F R U' R' U R U R2 F' R U R U' R'",
+    "algorithm": "R U R' U' R' F R2 U' R' U' R U R' F' U2",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "맞는 코너 색쌍을 U 정렬로 왼쪽에 둡니다. 없으면 한 번 실행 후 다시 찾습니다. 끝에는 센터와도 정렬합니다.",
+    "expected": "네 코너의 위치 정렬 · 엣지는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowFace"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U' R' F R2 U' R' U' R U R' F'",
+      "U2"
+    ]
+  },
+  {
+    "id": "corner-perm-3",
+    "stage": 6,
+    "label": "색쌍 있음 · 유형 4",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "F R U' R' U R U R2 F' R U R U' R' U' F R U' R' U R U R2 F' R U R U' R'",
+    "algorithm": "U' R U R' U' R' F R2 U' R' U' R U R' F' U'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "맞는 코너 색쌍을 U 정렬로 왼쪽에 둡니다. 없으면 한 번 실행 후 다시 찾습니다. 끝에는 센터와도 정렬합니다.",
+    "expected": "네 코너의 위치 정렬 · 엣지는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowFace"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U'",
+      "R U R' U' R' F R2 U' R' U' R U R' F'",
+      "U'"
+    ]
+  },
+  {
+    "id": "corner-perm-4",
+    "stage": 6,
+    "label": "색쌍 없음 · 유형 5",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "F R U' R' U R U R2 F' R U R U' R' U' U' F R U' R' U R U R2 F' R U R U' R'",
+    "algorithm": "R U R' U' R' F R2 U' R' U' R U R' F' U2 R U R' U' R' F R2 U' R' U' R U R' F'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "맞는 코너 색쌍을 U 정렬로 왼쪽에 둡니다. 없으면 한 번 실행 후 다시 찾습니다. 끝에는 센터와도 정렬합니다.",
+    "expected": "네 코너의 위치 정렬 · 엣지는 다음 단계",
+    "preserve": [
+      "f2l",
+      "yellowFace"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U R' U' R' F R2 U' R' U' R U R' F'",
+      "U2",
+      "R U R' U' R' F R2 U' R' U' R U R' F'"
+    ]
+  },
+  {
+    "id": "edge-cycle",
+    "stage": 7,
+    "label": "맞은 엣지가 뒤에 있음",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R2 U R U R' U' R' U' R' U R'",
+    "algorithm": "R U' R U R U R U' R' U' R2",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "맞은 엣지를 뒤(B)에 두고 나머지 세 엣지를 순환시킵니다.",
+    "expected": "여섯 면 완성",
+    "preserve": [
+      "f2l",
+      "yellowFace",
+      "cornersPlaced"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U' R U R U R U' R' U' R2"
+    ]
+  },
+  {
+    "id": "edge-cycle-twice",
+    "stage": 7,
+    "label": "반대 순환 · 두 번 실행",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "R2 U R U R' U' R' U' R' U R' R2 U R U R' U' R' U' R' U R'",
+    "algorithm": "R U' R U R U R U' R' U' R2 R U' R U R U R U' R' U' R2",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "맞은 엣지는 뒤에 유지합니다. 한 번 뒤에도 안 맞으면 같은 공식을 한 번 더 합니다.",
+    "expected": "여섯 면 완성",
+    "preserve": [
+      "f2l",
+      "yellowFace",
+      "cornersPlaced"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "R U' R U R U R U' R' U' R2",
+      "R U' R U R U R U' R' U' R2"
+    ]
+  },
+  {
+    "id": "edge-no-block",
+    "stage": 7,
+    "label": "맞은 엣지가 없음",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "U R2 U R U R' U' R' U' R' U R' U' R2 U R U R' U' R' U' R' U R'",
+    "algorithm": "U' R U' R U R U R U' R' U' R2 U R U' R U R U R U' R' U' R2",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "먼저 한 번 실행합니다. U 정렬로 맞는 윗줄을 뒤로 보낸 뒤 다시 실행합니다. 끝에는 센터와 정렬합니다.",
+    "expected": "마지막 U 정렬까지 여섯 면 완성",
+    "preserve": [
+      "f2l",
+      "yellowFace",
+      "cornersPlaced"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U'",
+      "R U' R U R U R U' R' U' R2",
+      "U",
+      "R U' R U R U R U' R' U' R2"
+    ]
+  },
+  {
+    "id": "final-align",
+    "stage": 7,
+    "label": "마지막 U 정렬",
+    "source": "https://www.cubeskills.com/uploads/pdf/tutorials/the-beginners-method-for-solving-the-rubiks-cube.pdf",
+    "base": "white-down",
+    "mode": "setup",
+    "setup": "U",
+    "algorithm": "U'",
+    "up": "노란색",
+    "front": "파란색",
+    "camera": {
+      "yaw": -0.7853981633974483,
+      "pitch": 0.5235987755982988
+    },
+    "mask": null,
+    "instruction": "위쪽 한 층을 돌려 네 옆면의 센터 색과 맞춥니다.",
+    "expected": "여섯 면 완성",
+    "preserve": [
+      "f2l",
+      "yellowFace"
+    ],
+    "validation": "시작 조건·조각 위치/방향·종료 목표·보존 조건 검사 통과",
+    "groups": [
+      "U'"
+    ]
+  }
+]

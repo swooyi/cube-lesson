@@ -1,0 +1,271 @@
+{
+  "date": "2026-10-27",
+  "count": 32,
+  "coverageCounts": {
+    "edgeOrientations": 8,
+    "cornerOrientations": 27
+  },
+  "result": [
+    {
+      "id": "notation-u",
+      "moves": 1,
+      "preserve": [],
+      "status": "PASS"
+    },
+    {
+      "id": "notation-prime",
+      "moves": 1,
+      "preserve": [],
+      "status": "PASS"
+    },
+    {
+      "id": "notation-double",
+      "moves": 1,
+      "preserve": [],
+      "status": "PASS"
+    },
+    {
+      "id": "notation-r",
+      "moves": 1,
+      "preserve": [],
+      "status": "PASS"
+    },
+    {
+      "id": "notation-f",
+      "moves": 1,
+      "preserve": [],
+      "status": "PASS"
+    },
+    {
+      "id": "white-cross",
+      "moves": 1,
+      "preserve": [],
+      "status": "PASS"
+    },
+    {
+      "id": "flip",
+      "moves": 1,
+      "preserve": [],
+      "status": "PASS"
+    },
+    {
+      "id": "corner-right",
+      "moves": 3,
+      "preserve": [
+        "whiteCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "corner-front",
+      "moves": 4,
+      "preserve": [
+        "whiteCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "corner-up",
+      "moves": 7,
+      "preserve": [
+        "whiteCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "middle-right",
+      "moves": 8,
+      "preserve": [
+        "firstLayer"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "middle-left",
+      "moves": 8,
+      "preserve": [
+        "firstLayer"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "middle-out",
+      "moves": 8,
+      "preserve": [
+        "firstLayer"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-cross-0",
+      "moves": 6,
+      "preserve": [
+        "f2l"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-cross-1",
+      "moves": 12,
+      "preserve": [
+        "f2l"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-cross-2",
+      "moves": 19,
+      "preserve": [
+        "f2l"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-face-0",
+      "moves": 7,
+      "preserve": [
+        "f2l",
+        "yellowCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-face-1",
+      "moves": 14,
+      "preserve": [
+        "f2l",
+        "yellowCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-face-2",
+      "moves": 15,
+      "preserve": [
+        "f2l",
+        "yellowCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-face-3",
+      "moves": 21,
+      "preserve": [
+        "f2l",
+        "yellowCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-face-4",
+      "moves": 16,
+      "preserve": [
+        "f2l",
+        "yellowCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-face-5",
+      "moves": 29,
+      "preserve": [
+        "f2l",
+        "yellowCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "yellow-face-6",
+      "moves": 29,
+      "preserve": [
+        "f2l",
+        "yellowCross"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "corner-perm-0",
+      "moves": 14,
+      "preserve": [
+        "f2l",
+        "yellowFace"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "corner-perm-1",
+      "moves": 15,
+      "preserve": [
+        "f2l",
+        "yellowFace"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "corner-perm-2",
+      "moves": 15,
+      "preserve": [
+        "f2l",
+        "yellowFace"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "corner-perm-3",
+      "moves": 16,
+      "preserve": [
+        "f2l",
+        "yellowFace"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "corner-perm-4",
+      "moves": 29,
+      "preserve": [
+        "f2l",
+        "yellowFace"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "edge-cycle",
+      "moves": 11,
+      "preserve": [
+        "f2l",
+        "yellowFace",
+        "cornersPlaced"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "edge-cycle-twice",
+      "moves": 22,
+      "preserve": [
+        "f2l",
+        "yellowFace",
+        "cornersPlaced"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "edge-no-block",
+      "moves": 24,
+      "preserve": [
+        "f2l",
+        "yellowFace",
+        "cornersPlaced"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "final-align",
+      "moves": 1,
+      "preserve": [
+        "f2l",
+        "yellowFace"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

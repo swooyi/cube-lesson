@@ -1,0 +1,10 @@
+{
+  "name": "cube-beginner-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "build": "node scripts/build-index.js",
+    "test": "node scripts/verify-index-lessons.js"
+  }
+}
