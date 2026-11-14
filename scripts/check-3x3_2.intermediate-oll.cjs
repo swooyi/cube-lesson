@@ -1,0 +1,57 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ try{
+  const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const input=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/3x3_2.intermediate/ocll.json'),'utf8'));
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../3x3_2.intermediate.html')).href+'#oll');await page.evaluate(()=>document.fonts.ready);
+  const action=name=>page.locator(`[data-ocll-action="${name}"]`);
+  for(const [i,names] of [['L','T','H','Pi'],['Sune','AntiSune','U']].entries()){
+   if(i){await page.locator('#topic-next').click();await page.waitForFunction(()=>document.getElementById('topic-counter').textContent==='02 / 02');}
+   assert.deepEqual(await page.locator('#topic-view [data-ocll-case]').evaluateAll(es=>es.map(e=>e.dataset.ocllCase)),names);
+   assert.equal(await page.locator('#topic-view .ocll-goal').count(),i===0?1:0);
+   assert.equal(await page.locator('#topic-view .ocll-guide').count(),0);
+   assert.equal(await page.locator('#topic-view .ocll-repeat-note').count(),i===0?1:0);
+   if(i===0){
+    assert.equal(await page.locator('[data-ocll-case="H"] .ocll-alg-repeat .ocll-alg-group').textContent(),'R U R′ U′');
+    assert.equal(await page.locator('[data-ocll-case="H"] .ocll-alg-multiplier').textContent(),'×3');
+    assert.equal(await page.locator('[data-ocll-case="H"] .ocll-alg-group .ocll-alg-multiplier').count(),0);
+   }
+   assert.ok(!(await page.locator('#topic-view').textContent()).match(/OLL\s*2[1-7]/));
+   assert.ok(await page.evaluate(()=>document.querySelector('#topic-view .page-content').getBoundingClientRect().bottom<document.querySelector('#topic-view .foot').getBoundingClientRect().top));
+   for(const name of names){
+    const c=input.cases.find(c=>c.name===name);
+    assert.equal(await page.locator(`[data-ocll-cube="${name}"] [data-face-symbol]:visible`).count(),3,'start view always shows face symbols');
+    assert.equal(await page.locator(`[data-ocll-cube="${name}"] [data-face-symbol]`).first().evaluate(e=>getComputedStyle(e).fontSize),'58px','start face symbols are twice the original size');
+    assert.ok(await page.locator(`[data-ocll-case="${name}"] .ocll-alg`).evaluate(e=>e.previousElementSibling.classList.contains('ocll-setup')),'setup precedes algorithm');
+    assert.equal(await page.locator(`[data-ocll-case="${name}"] .ocll-alg-group`).count(),{L:2,T:2,H:3,Pi:3,Sune:2,AntiSune:2,U:4}[name]);
+    assert.equal(await page.locator(`[data-ocll-case="${name}"] .ocll-alg`).textContent().then(s=>s.replace(/\s+/g,' ').trim()),c.algorithm.replace(/[()/]/g,' ').replace(/x(\d+)/g,' ×$1').replaceAll("'",'′').replace(/\s+/g,' ').trim());
+    assert.equal(await page.locator(`[data-ocll-case="${name}"] .ocll-setup`).textContent(),'Setup '+c.setup.replaceAll("'",'′'));
+    assert.ok(await page.locator(`[data-ocll-case="${name}"]`).evaluate(e=>getComputedStyle(e.querySelector('.ocll-alg')).color!==getComputedStyle(e.querySelector('.ocll-setup')).color),'setup has a distinct color');
+    assert.ok(await page.locator(`[data-ocll-image="${name}"]`).evaluate((holder,svg)=>{const template=document.createElement('template');template.innerHTML=svg;template.content.querySelector('svg').setAttribute('aria-label',holder.querySelector('svg').getAttribute('aria-label'));return holder.firstElementChild.isEqualNode(template.content.firstElementChild);},c.svg),'updated LL image '+name);
+    await page.locator(`[data-ocll-open="${name}"]`).click();assert.equal(await page.locator('.ocll-case-picker').inputValue(),name);
+    assert.equal(await page.locator('.ocll-sim-cube [data-face-symbol]').count(),0,'simulator keeps default symbols off');
+    await action('next').click();await page.waitForFunction(()=>document.querySelector('.ocll-move-count').textContent.startsWith('1 /'));
+    await action('previous').click();await page.waitForFunction(()=>document.querySelector('.ocll-move-count').textContent.startsWith('0 /'));
+    await action('end').click();assert.equal(await page.locator('.ocll-move-caption').textContent(),'노란 면이 완성되었습니다.');
+    assert.ok(await page.locator('.ocll-sim-cube').evaluate(e=>[...e.querySelectorAll('[data-sticker^="U"]')].every(p=>p.getAttribute('fill')==='#fff100')));
+    if(name==='L'){
+     await page.locator('.ocll-speed').fill('600');await action('start').click();await action('play').click();await page.waitForTimeout(220);await action('play').click();const paused=await page.locator('.ocll-sim-cube').innerHTML();await page.waitForTimeout(100);assert.equal(await page.locator('.ocll-sim-cube').innerHTML(),paused);await action('play').click();await page.waitForFunction(()=>document.querySelector('.ocll-move-count').textContent.startsWith('1 /'));await action('play').click();
+    }
+    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.ocll-sim-cube svg'));
+   }
+  }
+  await page.locator('#face-symbols').check();assert.ok(await page.locator('#topic-view [data-face-symbol]').count()>0);
+  await page.locator('#print-topic').click();await page.locator('#select-none').click();await page.locator('#print-options fieldset').nth(2).locator('legend button').click();await page.keyboard.press('Escape');
+  await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));assert.equal(await page.locator('#print-root .paper').count(),2);assert.equal(await page.locator('#print-root [data-ocll-case]').count(),7);assert.equal(await page.locator('#print-root [data-ocll-open]').count(),0);
+  await page.emulateMedia({media:'print'});assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#print-root .paper')].every(p=>p.querySelector('.page-content').getBoundingClientRect().bottom<p.querySelector('.foot').getBoundingClientRect().top)));
+  const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,2);
+  await page.emulateMedia({media:'screen'});await page.setViewportSize({width:390,height:844});await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.locator('[data-ocll-open="U"]').click();assert.ok(await page.evaluate(()=>{const r=document.getElementById('ocll-simulator').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}));
+  assert.deepEqual(errors,[]);console.log('PASS: seven source images/formulas, learning order, modal cases, playback and pause/resume, symbols, two A4 pages and mobile');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

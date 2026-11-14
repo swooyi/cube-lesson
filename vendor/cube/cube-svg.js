@@ -5,7 +5,7 @@ function svgElement(tag, attributes = {}) {
   return el;
 }
 // Round the actual polygon, so the exported silhouette matches the preview.
-function roundedPath(points, radius) {
+export function roundedPath(points, radius) {
   const corners = points.map((point, i) => {
     const before = points[(i + points.length - 1) % points.length];
     const after = points[(i + 1) % points.length];

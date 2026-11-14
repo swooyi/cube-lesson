@@ -3,7 +3,7 @@ tmp/
 .env
 .env.*
 !.env.example
-validation/*.png
-validation/*.webm
-validation/*.mp4
-validation/*.pdf
+archive/validation-history/*.png
+archive/validation-history/*.webm
+archive/validation-history/*.mp4
+archive/validation-history/*.pdf
