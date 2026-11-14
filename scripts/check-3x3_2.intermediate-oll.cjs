@@ -9,6 +9,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
   page.on('pageerror',e=>errors.push(e.message));
   const input=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/3x3_2.intermediate/ocll.json'),'utf8'));
   await page.goto(pathToFileURL(path.resolve(__dirname,'../3x3_2.intermediate.html')).href+'#oll');await page.evaluate(()=>document.fonts.ready);
+  const diagramCards=new Map();
   const action=name=>page.locator(`[data-ocll-action="${name}"]`);
   for(const [i,names] of [['L','T','H','Pi'],['Sune','AntiSune','U']].entries()){
    if(i){await page.locator('#topic-next').click();await page.waitForFunction(()=>document.getElementById('topic-counter').textContent==='02 / 02');}
@@ -33,7 +34,16 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
     assert.equal(await page.locator(`[data-ocll-case="${name}"] .ocll-setup`).textContent(),'Setup '+c.setup.replaceAll("'",'′'));
     assert.ok(await page.locator(`[data-ocll-case="${name}"]`).evaluate(e=>getComputedStyle(e.querySelector('.ocll-alg')).color!==getComputedStyle(e.querySelector('.ocll-setup')).color),'setup has a distinct color');
     assert.ok(await page.locator(`[data-ocll-image="${name}"]`).evaluate((holder,svg)=>{const template=document.createElement('template');template.innerHTML=svg;template.content.querySelector('svg').setAttribute('aria-label',holder.querySelector('svg').getAttribute('aria-label'));return holder.firstElementChild.isEqualNode(template.content.firstElementChild);},c.svg),'updated LL image '+name);
+    const diagrams=page.locator(`[data-ocll-case="${name}"] .ocll-turn-groups`);
+    diagramCards.set(name,await diagrams.innerHTML());
+    const expectedMoves=await diagrams.evaluate(root=>[...root.children].flatMap(group=>{
+     const moves=[...group.querySelectorAll('.ocll-static-move')].map(card=>({label:card.querySelector('small').textContent,svg:card.querySelector('svg').outerHTML}));
+     const repeat=Number(group.querySelector('.ocll-turn-repeat')?.textContent.replace('×','')||1);return Array.from({length:repeat},()=>moves).flat();
+    }));
+    assert.ok(expectedMoves.length>0,'body diagrams exist '+name);
+    assert.ok(await diagrams.evaluate(root=>[...root.querySelectorAll('.ocll-turn-group')].every(group=>group.scrollWidth<=group.clientWidth+1)),'body diagram groups fit '+name);
     await page.locator(`[data-ocll-open="${name}"]`).click();assert.equal(await page.locator('.ocll-case-picker').inputValue(),name);
+    assert.deepEqual(await page.locator('.ocll-sim-formula .ocll-move-card').evaluateAll(cards=>cards.map(card=>({label:card.querySelector('small').textContent,svg:card.querySelector('svg').outerHTML}))),expectedMoves,'body and simulator use the same moves, diagrams and repeats '+name);
     assert.equal(await page.locator('.ocll-sim-cube [data-face-symbol]').count(),0,'simulator keeps default symbols off');
     await action('next').click();await page.waitForFunction(()=>document.querySelector('.ocll-move-count').textContent.startsWith('1 /'));
     await action('previous').click();await page.waitForFunction(()=>document.querySelector('.ocll-move-count').textContent.startsWith('0 /'));
@@ -48,6 +58,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
   await page.locator('#face-symbols').check();assert.ok(await page.locator('#topic-view [data-face-symbol]').count()>0);
   await page.locator('#print-topic').click();await page.locator('#select-none').click();await page.locator('#print-options fieldset').nth(2).locator('legend button').click();await page.keyboard.press('Escape');
   await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));assert.equal(await page.locator('#print-root .paper').count(),2);assert.equal(await page.locator('#print-root [data-ocll-case]').count(),7);assert.equal(await page.locator('#print-root [data-ocll-open]').count(),0);
+  for(const [name,html] of diagramCards)assert.equal(await page.locator(`#print-root [data-ocll-case="${name}"] .ocll-turn-groups`).innerHTML(),html,'body diagrams match print '+name);
   await page.emulateMedia({media:'print'});assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#print-root .paper')].every(p=>p.querySelector('.page-content').getBoundingClientRect().bottom<p.querySelector('.foot').getBoundingClientRect().top)));
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,2);
   await page.emulateMedia({media:'screen'});await page.setViewportSize({width:390,height:844});await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

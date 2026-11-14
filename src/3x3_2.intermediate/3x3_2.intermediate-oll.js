@@ -7,14 +7,19 @@ export const ocllCases=ocllInput.cases.map(source=>{
  return {...source,tokens,start,states:Array.from({length:tokens.length+1},(_,i)=>applyTokens(start,tokens.slice(0,i)))};
 });
 const caseHints={L:'윗면에 노란 코너 두 개가 대각선으로 있습니다.',T:'윗면의 왼쪽 코너 두 개가 노란색입니다.',H:'윗면에 노란 코너가 없습니다. 옆면의 노란색 배치를 확인합니다.',Pi:'H와 윗면이 같습니다. 옆면의 노란 코너 방향으로 구분합니다.',Sune:'윗면의 앞·왼쪽 코너 하나가 노란색입니다.',AntiSune:'윗면의 뒤·왼쪽 코너 하나가 노란색입니다.',U:'윗면의 뒤쪽 코너 두 개가 노란색입니다.'};
-const algorithmHtml=text=>(text.includes('/')?text.split('/'):(text.match(/\([^)]*\)(?:x\d+)?|[^()]+/g)||[])).filter(group=>group.trim()).map(group=>{
+const algorithmGroups=text=>(text.includes('/')?text.split('/'):(text.match(/\([^)]*\)(?:x\d+)?|[^()]+/g)||[])).filter(group=>group.trim());
+const algorithmHtml=text=>algorithmGroups(text).map(group=>{
  const repeat=group.match(/x(\d+)$/),moves=group.replace(/x\d+$/,'').replace(/[()]/g,'').replaceAll("'",'′').trim();
  const html=`<span class="ocll-alg-group">${moves}</span>`;
  return repeat?`<span class="ocll-alg-repeat">${html} <span class="ocll-alg-multiplier">×${repeat[1]}</span></span>`:html;
 }).join(' ');
+const algorithmDiagrams=text=>algorithmGroups(text).map(group=>{
+ const repeat=group.match(/x(\d+)$/),moves=group.replace(/x\d+$/,'').replace(/[()]/g,'').trim();
+ return `<div class="ocll-turn-group"><div class="ocll-turns" data-ocll-turns="${moves}"></div>${repeat?`<span class="ocll-turn-repeat">×${repeat[1]}</span>`:''}</div>`;
+}).join('');
 const caseCard=name=>{
  const c=ocllCases.find(c=>c.name===name);
- return `<section class="ocll-card" data-ocll-case="${name}"><h3>${name}</h3><div class="ocll-views"><figure><div data-ocll-image="${name}"></div><figcaption>윗면 · 아래쪽이 앞면</figcaption></figure><figure class="ocll-launch"><div data-ocll-cube="${name}"></div><button type="button" class="open-ocll" data-ocll-open="${name}" aria-label="${name} 시뮬레이터">▶</button><figcaption>시작 모습</figcaption></figure></div><p class="ocll-recognition">${caseHints[name]}</p><p class="ocll-setup"><b>Setup</b> ${c.setup.replaceAll("'",'′')}</p><p class="ocll-alg">${algorithmHtml(c.algorithm)}</p>${name==='H'?'<p class="ocll-repeat-note">×3은 R U R′ U′ 묶음을 세 번 반복합니다.</p>':''}</section>`;
+ return `<section class="ocll-card" data-ocll-case="${name}"><h3>${name}</h3><div class="ocll-views"><figure><div data-ocll-image="${name}"></div><figcaption>윗면 · 아래쪽이 앞면</figcaption></figure><figure class="ocll-launch"><div data-ocll-cube="${name}"></div><button type="button" class="open-ocll" data-ocll-open="${name}" aria-label="${name} 시뮬레이터">▶</button><figcaption>시작 모습</figcaption></figure></div><p class="ocll-recognition">${caseHints[name]}</p><p class="ocll-setup"><b>Setup</b> ${c.setup.replaceAll("'",'′')}</p><p class="ocll-alg">${algorithmHtml(c.algorithm)}</p><div class="ocll-turn-groups">${algorithmDiagrams(c.algorithm)}</div>${name==='H'?'<p class="ocll-repeat-note">×3은 R U R′ U′ 묶음을 세 번 반복합니다.</p>':''}</section>`;
 };
 export function ocllHtml(page){
  const first=page===0;
@@ -25,6 +30,10 @@ export function fillOcll(root,symbols=false,interactive=true){
  for(const holder of root.querySelectorAll("[data-ocll-goal]"))holder.replaceChildren(coloredCube(ocllCases[0].states.at(-1),ocllCases[0].camera,null,symbols));
  for(const holder of root.querySelectorAll('[data-ocll-image]')){const c=ocllCases.find(c=>c.name===holder.dataset.ocllImage);holder.innerHTML=c.svg;holder.querySelector('svg').setAttribute('aria-label',c.name+' 윗면 판별 그림');}
  for(const holder of root.querySelectorAll('[data-ocll-cube]')){const c=ocllCases.find(c=>c.name===holder.dataset.ocllCube);holder.replaceChildren(coloredCube(c.start,c.camera,null,true));}
+ for(const holder of root.querySelectorAll('[data-ocll-turns]'))holder.replaceChildren(...ocllTokens(holder.dataset.ocllTurns).map(token=>{
+  const card=document.createElement('span');card.className='ocll-static-move';card.append(renderTurnDiagram(token));
+  const label=document.createElement('small');label.textContent=moveLabel(token)+(token.turns===3?'′':token.turns===2?'2':'');card.append(label);return card;
+ }));
  if(interactive)for(const button of root.querySelectorAll('[data-ocll-open]'))button.onclick=()=>ocllPlayer.open(button.dataset.ocllOpen);
  else for(const button of root.querySelectorAll('[data-ocll-open]'))button.remove();
 }
