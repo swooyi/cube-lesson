@@ -356,6 +356,7 @@ function renderTurnDiagram(token){
  const face=token.move.replace(/w$/,'');
  const referencePaths={L:[[260,85],[215,115],[205,175],[210,235]],D:[[440,345],[400,390],[340,390],[290,365]],B:[[450,55],[520,65],[550,120],[545,205]]};
  const reference=referencePaths[face];
+ if(face==='D'||face==='B')reference.reverse();
  const point=angle=>{
   if(!reference)return project(orbit(angle));
   const t=(start-angle)/arc,u=1-t;
