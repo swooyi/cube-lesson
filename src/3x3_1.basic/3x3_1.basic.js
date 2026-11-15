@@ -54,20 +54,20 @@ function makeArticle(item,index,printing=false){
   article.querySelector('.lesson-goal').replaceWith(preview);
   article.querySelector('.print-daisy-goal')?.remove();
  }
- for(const holder of article.querySelectorAll('[data-step]')){const n=Number(holder.dataset.step),svg=lessonCube(milestone(n),{yaw:-.78,pitch:n>=2&&n<=4?-.55:.55},null,showSymbols);
+ for(const holder of article.querySelectorAll('[data-step]')){const n=Number(holder.dataset.step),svg=lessonCube(milestone(n),{yaw:-Math.PI/6,pitch:n>=2&&n<=4?-.55:.55},null,showSymbols);
   const targets=cubeGeometry().filter(g=>{const p=g.position,k=p.filter(Boolean).length,face=g.id[0];return n===1?face==='U'&&k===2:n===2?p[1]===-1&&k===2:n===3?p[1]===-1&&k===3:n===4?p[1]===0&&k===2:n===5?face==='U'&&k===2:n===6?face==='U'&&k===3:n===7?p[1]===1&&k===3&&face!=='U':p[1]===1&&k===2&&face!=='U';}).map(g=>g.id);
   highlightStickers(svg,targets);
   holder.append(svg);
  }
- if(isDemo(item))for(const holder of article.querySelectorAll('[data-cube]')){const goal=holder.dataset.cube==='goal';holder.append(lessonCube(goal?(item.step===1?daisyGoal:crossGoal):caseFor(item).start,goal?{yaw:-.78,pitch:item.step===1?.55:-.55}:caseFor(item).camera,null,showSymbols));}
+ if(isDemo(item))for(const holder of article.querySelectorAll('[data-cube]')){const goal=holder.dataset.cube==='goal';holder.append(lessonCube(goal?(item.step===1?daisyGoal:crossGoal):caseFor(item).start,goal?{yaw:-Math.PI/6,pitch:item.step===1?.55:-.55}:caseFor(item).camera,null,showSymbols));}
  for(const holder of article.querySelectorAll('[data-daisy-case]')){const c=daisyCases[Number(holder.dataset.daisyCase)];holder.append(lessonCube(c.start,c.camera,null,showSymbols));}
- for(const holder of article.querySelectorAll('[data-cross-state]'))holder.append(lessonCube(applyTokens(crossCase.start,crossCase.tokens.slice(0,Number(holder.dataset.crossState))),holder.hasAttribute('data-below')?{yaw:-.78,pitch:-.55}:crossCase.camera,null,showSymbols));
+ for(const holder of article.querySelectorAll('[data-cross-state]'))holder.append(lessonCube(applyTokens(crossCase.start,crossCase.tokens.slice(0,Number(holder.dataset.crossState))),holder.hasAttribute('data-below')?{yaw:-Math.PI/6,pitch:-.55}:crossCase.camera,null,showSymbols));
  fillNoteCubes(article,item);
  fillAdvanced(article,item,item.step>=3?caseFor(item):null,showSymbols);
  if(item.kind==='notation'){
   for(const holder of article.querySelectorAll('[data-notation],.note-formula')){
    const notation=holder.dataset.notation||holder.querySelector('code').textContent.replaceAll('′',"'"),strip=document.createElement('div');strip.className='notation-diagrams';
-   for(const token of parseNotation(notation)){const box=document.createElement('span');box.append(turnDiagram(token));const label=document.createElement('small');label.textContent=token.move+(token.turns===3?'′':token.turns===2?'2':'');box.append(label);strip.append(box);}holder.append(strip);if(holder.classList.contains('note-formula'))holder.querySelector('code').remove();
+   for(const token of parseNotation(notation)){const box=document.createElement('span'),diagram=turnDiagram(token);box.append(diagram);const label=document.createElement('small');label.textContent=token.move+(token.turns===3?'′':token.turns===2?'2':'');box.append(label);strip.append(box);}holder.append(strip);if(holder.classList.contains('note-formula'))holder.querySelector('code').remove();
   }
   if(!printing)article.querySelectorAll('.note-formula').forEach((card,i)=>{const button=document.createElement('button');button.type='button';button.className='twist-play';button.textContent='▶ 시뮬레이터';button.setAttribute('aria-label',twistCases[i].label+' 시뮬레이터');button.onclick=()=>openSimulator(0,i);card.append(button);});
  }

@@ -37,6 +37,6 @@ export function fillNoteCubes(article,item){
  for(const holder of article.querySelectorAll('[data-note-example],[data-note-end]')){
   const example=noteExamples.find(e=>e.id===(holder.dataset.noteExample||holder.dataset.noteEnd));
   const states=noteExampleStates(example);
-  holder.append(lessonCube(holder.dataset.noteEnd?states.displayEnd:states.displayStart,{yaw:-.78,pitch:.65}));
+  holder.append(lessonCube(holder.dataset.noteEnd?states.displayEnd:states.displayStart,{yaw:-Math.PI/6,pitch:.65}));
  }
 }

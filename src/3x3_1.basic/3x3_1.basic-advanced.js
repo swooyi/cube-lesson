@@ -56,7 +56,7 @@ advancedCases[4].push(
  makeAdvanced('edge-wrong-slot',4,'다른 위치에 들어간 엣지',[group('앞·왼쪽 엣지 꺼내기',leftInsert,true),group('옆 색을 센터에 맞추기','U2',true),group('오른쪽 제자리에 넣기',rightInsert)]),
  makeAdvanced('edge-out',4,'제자리에서 뒤집힌 엣지',[group('뒤집힌 엣지 꺼내기',rightInsert,true),group('옆 색을 센터에 맞추기','U2',true),group('바른 방향으로 다시 넣기',rightInsert)])
 );
-advancedCases[4][2].camera={yaw:.78,pitch:.52};
+advancedCases[4][2].camera={yaw:Math.PI/6,pitch:.52};
 // Find the U alignment that makes the dot case, rather than assuming a grip.
 for(const align of ['', 'U', 'U2', "U'"]){const c=makeAdvanced('cross-dot',5,'점 → ㄱ자 → 십자가',[group('일자 공식',`F ${twist} F'`,true),group('ㄱ자 정렬',align),group('ㄱ자 공식',`f ${twist} f'`)]);if([1,3,5,7].every(i=>c.start['U'+i]!==c.start.U4)){advancedCases[5].push(c);break;}}
 function solvedColors(state){return Object.entries(state).every(([id,color])=>color===state[id[0]+'4']);}
@@ -134,14 +134,14 @@ export function fillAdvanced(article,item,c,symbols){
   const example=advancedCases[item.step][Number(holder.dataset.studyCase)],at=Number(holder.dataset.studyAt),view=holder.dataset.studyView;let colors=advancedColors(example,at);
   if(holder.hasAttribute('data-study-setup'))colors=applyTokens(colors,parseNotation("U'"));
   if(item.step===5&&view==='top')colors=Object.fromEntries(Object.entries(colors).map(([id,color])=>[id,id[0]==='U'&&color==='#fff100'?color:grey]));
-  holder.append(view==='top'||view==='arrows'?studyTop(colors,view==='arrows',item.step===7,symbols):lessonCube(colors,view==='below'?{yaw:-.78,pitch:-.55}:example.camera,null,symbols));
+  holder.append(view==='top'||view==='arrows'?studyTop(colors,view==='arrows',item.step===7,symbols):lessonCube(colors,view==='below'?{yaw:-Math.PI/6,pitch:-.55}:example.camera,null,symbols));
   if(item.step===6&&view==='below')highlightStickers(holder.querySelector('svg'),['D2','F8','R6'],'data-study-target');
   if(item.step===4&&Number(holder.dataset.studyCase)<2){addInsertionArrow(holder.querySelector('svg'),Number(holder.dataset.studyCase)===1);const label=document.createElement('small');label.className='insertion-label';label.textContent=Number(holder.dataset.studyCase)===1?'곡선 화살표: 왼쪽 빈자리로':'곡선 화살표: 오른쪽 빈자리로';holder.parentElement.querySelector('figcaption').append(label);}
  }
 
  for(const holder of article.querySelectorAll('[data-turn]'))holder.append(turnDiagram(parseNotation(holder.dataset.turn)[0]));
- for(const holder of article.querySelectorAll('[data-advanced-state]'))holder.append(lessonCube(advancedColors(c,Number(holder.dataset.advancedState)),c.step===6&&Number(holder.dataset.advancedState)>0&&Number(holder.dataset.advancedState)<c.tokens.length?{yaw:-.78,pitch:-.55}:lessonCamera,null,symbols));
- for(const holder of article.querySelectorAll('[data-advanced-goal]'))holder.append(lessonCube(advancedGoal(Number(holder.dataset.advancedGoal),c),{yaw:-.78,pitch:item.step<=4?-.55:.55},null,symbols));
+ for(const holder of article.querySelectorAll('[data-advanced-state]'))holder.append(lessonCube(advancedColors(c,Number(holder.dataset.advancedState)),c.step===6&&Number(holder.dataset.advancedState)>0&&Number(holder.dataset.advancedState)<c.tokens.length?{yaw:-Math.PI/6,pitch:-.55}:lessonCamera,null,symbols));
+ for(const holder of article.querySelectorAll('[data-advanced-goal]'))holder.append(lessonCube(advancedGoal(Number(holder.dataset.advancedGoal),c),{yaw:-Math.PI/6,pitch:item.step<=4?-.55:.55},null,symbols));
 }
 
 function addInsertionArrow(svg,left){

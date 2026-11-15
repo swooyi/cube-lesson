@@ -3,7 +3,7 @@ import {coloredCube} from '../shared/renderer.js';
 import {rotateCubePoint} from '../../vendor/cube/cube-simulator-model.js';
 import {FRAMES} from '../../vendor/cube/cube-engine.js';
 
-export const lessonCamera = {yaw:-Math.PI/4,pitch:.52};
+export const lessonCamera = {yaw:-Math.PI/6,pitch:.52};
 export const crossGoal = applyTokens({...templateInputs[2].image.base,D4:'#ffffff'},parseNotation(templateInputs[2].image.notation));
 export const daisyGoal = applyTokens({...templateInputs[0].image.base,D4:'#ffffff'},parseNotation(templateInputs[0].image.notation));
 const daisyExamples = [
@@ -15,7 +15,7 @@ const daisyExamples = [
 ];
 const daisyTarget = face => ({...Object.fromEntries(Object.keys(daisyGoal).map(id=>[id,'#2c2d2d'])),U4:'#fff100',D4:'#ffffff',[face==='F'?'U7':'U5']:'#ffffff',[face+'1']:'#ff0d00'});
 const fullDaisyTarget = face => face==='F'?{...daisyGoal,F1:'#ff0d00',R1:daisyGoal.F1}:daisyGoal;
-export const daisyCases = daisyExamples.map(([label,algorithm,captions],i)=>({label,algorithm,tokens:parseNotation(algorithm),start:applyTokens((i>=2?fullDaisyTarget:daisyTarget)(i===1||i===3?'F':'R'),invertTokens(parseNotation(algorithm))),captions,camera:i===3?{yaw:-.78,pitch:-.5}:lessonCamera}));
+export const daisyCases = daisyExamples.map(([label,algorithm,captions],i)=>({label,algorithm,tokens:parseNotation(algorithm),start:applyTokens((i>=2?fullDaisyTarget:daisyTarget)(i===1||i===3?'F':'R'),invertTokens(parseNotation(algorithm))),captions,camera:i===3?{...lessonCamera,pitch:-.5}:lessonCamera}));
 const blockedStart = {...daisyCases[0].start,U5:'#ffffff',R1:'#1265ff'};
 daisyCases.splice(2,0,{label:'추가 상황 · 올릴 자리에 다른 흰색 엣지가 있을 때',algorithm:'U R',tokens:parseNotation('U R'),start:blockedStart,captions:['흰-빨 엣지가 올라갈 자리에 다른 흰색 엣지가 있습니다.','윗층을 돌려 올릴 자리를 비웁니다.','오른쪽 면을 돌려 흰-빨 엣지의 흰색을 위로 올립니다.'],camera:lessonCamera});
 

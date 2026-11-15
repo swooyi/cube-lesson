@@ -318,7 +318,7 @@ function netSvg(state) {
 
 function moveLabel(token){return ({Fw:"f",Rw:"r",Lw:"l",Uw:"u",Dw:"d",Bw:"b"})[token.move]||token.move;}
 const viewIdentity=identityState();
-function coloredCube(colors,camera={yaw:-Math.PI/4,pitch:.52},animation=null,faceSymbols=false,reuse=null) {
+function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,faceSymbols=false,reuse=null) {
   const svg=cube3d(viewIdentity,camera,animation,[],reuse);
   for(const label of svg.querySelectorAll('[data-face-symbol]'))label.remove();
   svg.setAttribute('viewBox','0 -65 720 560');
@@ -346,23 +346,37 @@ function coloredCube(colors,camera={yaw:-Math.PI/4,pitch:.52},animation=null,fac
 
 function renderTurnDiagram(token){
  const axis=cubeTurnAxis(token.move),whole=/^[xyz]$/.test(token.move);
- const camera={yaw:-Math.PI/4,pitch:.52};
+ const camera={yaw:-Math.PI/6,pitch:.52};
  const colors=Object.fromEntries(cubeGeometry().map(s=>[s.id,cubeLayerMoves(s.position,token.move)?'#96c8e6':'#424242']));
  const svg=coloredCube(colors,camera);svg.setAttribute('viewBox','105 -45 510 510');svg.setAttribute('aria-label',moveLabel(token)+' '+(token.turns===3?'반시계':token.turns===2?'반 바퀴':'시계')+' 회전'+(whole?' · 전체':''));
  const project=p=>{const q=rotateCubePoint(rotateCubePoint(p,[0,1,0],camera.yaw),[1,0,0],camera.pitch);return [360+q[0]*93,215-q[1]*93];};
  const seed=axis[0]?[0,1,0]:[1,0,0],radius=whole?2.15:1.25,offset=whole?0:1.7;
  const arc=whole?Math.PI*1.45:Math.PI*.8,start=arc/2,direction=token.turns===3?1:-1;
  const orbit=angle=>rotateCubePoint(seed,axis,angle).map((x,i)=>x*radius+axis[i]*offset);
- const point=angle=>project(orbit(angle));
+ const face=token.move.replace(/w$/,'');
+ const referencePaths={L:[[260,85],[215,115],[205,175],[210,235]],D:[[440,345],[400,390],[340,390],[290,365]],B:[[450,55],[520,65],[550,120],[545,205]]};
+ const reference=referencePaths[face];
+ const point=angle=>{
+  if(!reference)return project(orbit(angle));
+  const t=(start-angle)/arc,u=1-t;
+  return [0,1].map(i=>u*u*u*reference[0][i]+3*u*u*t*reference[1][i]+3*u*t*t*reference[2][i]+t*t*t*reference[3][i]);
+ };
  const tangent=angle=>{const p=point(angle),q=point(angle+.0001);return [(q[0]-p[0])/.0001,(q[1]-p[1])/.0001];};
- const count=4,angles=Array.from({length:count+1},(_,i)=>start-arc*i/count);
+ let rangeStart=start;
+ if(token.move==='y'&&token.turns===3){
+  // Stop the reverse whole-cube turn at the right silhouette, before it wraps behind.
+  let rightmost=-Infinity;
+  for(let i=0;i<=512;i++){const angle=-start+arc*i/512,x=point(angle)[0];if(x>rightmost){rightmost=x;rangeStart=angle;}}
+ }
+ const rangeArc=rangeStart+start;
+ const count=4,angles=Array.from({length:count+1},(_,i)=>rangeStart-rangeArc*i/count);
  // A fixed smooth arc shared by both directions, with reversed control points.
  const points=[point(angles[0])];
  for(let i=0;i<count;i++){const p=point(angles[i]),q=point(angles[i+1]),u=tangent(angles[i]),v=tangent(angles[i+1]),k=4/3*Math.tan((angles[i+1]-angles[i])/4);points.push([p[0]+k*u[0],p[1]+k*u[1]],[q[0]-k*v[0],q[1]-k*v[1]],q);}
  if(token.turns===3)points.reverse();
- const ns='http://www.w3.org/2000/svg',path=document.createElementNS(ns,'path');path.setAttribute('d',points.map((p,i)=>(i===0?'M':i%3===1?'C':' ')+p.join(',')).join(' '));path.setAttribute('fill','none');path.setAttribute('stroke','#a82926');path.setAttribute('stroke-width',whole?'24':'13');path.setAttribute('stroke-linecap','butt');path.setAttribute('stroke-linejoin','round');path.setAttribute('class','turn-arrow');
- const halo=path.cloneNode();halo.removeAttribute('class');halo.setAttribute('stroke','#fff');halo.setAttribute('stroke-width',whole?'32':'19');
- let endAngle=direction===1?start:-start;
+ const ns='http://www.w3.org/2000/svg',path=document.createElementNS(ns,'path');path.setAttribute('d',points.map((p,i)=>(i===0?'M':i%3===1?'C':' ')+p.join(',')).join(' '));path.setAttribute('fill','none');path.setAttribute('stroke','#c9382b');path.setAttribute('stroke-width',whole?'30':'17');path.setAttribute('stroke-linecap','butt');path.setAttribute('stroke-linejoin','round');path.setAttribute('class','turn-arrow');
+ const halo=path.cloneNode();halo.removeAttribute('class');halo.setAttribute('stroke','#fff');halo.setAttribute('stroke-width',whole?'38':'23');
+ let endAngle=direction===1?rangeStart:-start;
  if(whole){
   // Draw the orbit behind the cube, then restore only the visible arc in front.
   svg.prepend(halo,path);
@@ -387,21 +401,32 @@ function renderTurnDiagram(token){
   }
   let front='';
   for(let i=0;i<128;i++){
-   const a=start-arc*i/128,b=start-arc*(i+1)/128;if(hidden((a+b)/2))continue;
+   const a=rangeStart-rangeArc*i/128,b=rangeStart-rangeArc*(i+1)/128;if(hidden((a+b)/2))continue;
    const p=point(a),q=point(b),u=tangent(a),v=tangent(b),k=4/3*Math.tan((b-a)/4);
    front+='M'+p.join(',')+'C'+[p[0]+k*u[0],p[1]+k*u[1],q[0]-k*v[0],q[1]-k*v[1],...q].join(',');
   }
   const frontHalo=halo.cloneNode(),frontPath=path.cloneNode();
   frontHalo.setAttribute('d',front);frontPath.setAttribute('d',front);frontPath.setAttribute('class','turn-arrow-front');svg.append(frontHalo,frontPath);
  }else svg.append(halo,path);
- let secondHead=endAngle;
- if(token.turns===2){const tip=point(endAngle);for(let i=1;i<=128;i++){secondHead=endAngle-direction*arc*i/128;const p=point(secondHead);if(Math.hypot(p[0]-tip[0],p[1]-tip[1])>=54)break;}}
- for(const angle of token.turns===2?[secondHead,endAngle]:[endAngle]){const end=point(angle),v=tangent(angle),length=Math.hypot(...v),dx=v[0]/length*direction,dy=v[1]/length*direction,size=token.turns===2?42:whole?57:44,half=token.turns===2?26:whole?29:23,head=document.createElementNS(ns,'polygon');head.setAttribute('points',[end,[end[0]-size*dx-half*dy,end[1]-size*dy+half*dx],[end[0]-size*dx+half*dy,end[1]-size*dy-half*dx]].map(p=>p.join(',')).join(' '));head.setAttribute('fill','#a82926');head.setAttribute('class','turn-arrowhead');if(token.turns===2){head.setAttribute('stroke','#fff');head.setAttribute('stroke-width','3');head.setAttribute('paint-order','stroke');}svg.append(head);}
+ const tip=point(endAngle),v=tangent(endAngle),length=Math.hypot(...v);
+ let dx=v[0]/length*direction,dy=v[1]/length*direction;
+ if(token.turns===2&&!whole){
+  // End the curve before the double head and join it with a straight shaft.
+  const total=path.getTotalLength(),cut=Math.max(0,total-110),join=path.getPointAtLength(cut),distance=Math.hypot(tip[0]-join.x,tip[1]-join.y);
+  dx=(tip[0]-join.x)/distance;dy=(tip[1]-join.y)/distance;
+  for(const line of [halo,path])line.setAttribute('stroke-dasharray',cut+' '+(total+1));
+  const shaft=path.cloneNode();shaft.removeAttribute('stroke-dasharray');shaft.removeAttribute('class');shaft.setAttribute('d','M'+join.x+','+join.y+'L'+tip.join(','));
+  const shaftHalo=shaft.cloneNode();shaftHalo.setAttribute('stroke','#fff');shaftHalo.setAttribute('stroke-width','23');svg.append(shaftHalo,shaft);
+ }
+ for(const shift of token.turns===2?[36,-12]:[-12]){
+  const end=[tip[0]-shift*dx,tip[1]-shift*dy],size=whole?70:62,half=whole?44:40,head=document.createElementNS(ns,'polygon');
+  head.setAttribute('points',[end,[end[0]-size*dx-half*dy,end[1]-size*dy+half*dx],[end[0]-size*.63*dx,end[1]-size*.63*dy],[end[0]-size*dx+half*dy,end[1]-size*dy-half*dx]].map(p=>p.join(',')).join(' '));head.setAttribute('fill','#c9382b');head.setAttribute('class','turn-arrowhead');head.setAttribute('stroke','#fff');head.setAttribute('stroke-width','2');head.setAttribute('paint-order','stroke');svg.append(head);
+ }
  return svg;
 }
 
 
-const lessonCamera = {yaw:-Math.PI/4,pitch:.52};
+const lessonCamera = {yaw:-Math.PI/6,pitch:.52};
 const crossGoal = applyTokens({...templateInputs[2].image.base,D4:'#ffffff'},parseNotation(templateInputs[2].image.notation));
 const daisyGoal = applyTokens({...templateInputs[0].image.base,D4:'#ffffff'},parseNotation(templateInputs[0].image.notation));
 const daisyExamples = [
@@ -413,7 +438,7 @@ const daisyExamples = [
 ];
 const daisyTarget = face => ({...Object.fromEntries(Object.keys(daisyGoal).map(id=>[id,'#2c2d2d'])),U4:'#fff100',D4:'#ffffff',[face==='F'?'U7':'U5']:'#ffffff',[face+'1']:'#ff0d00'});
 const fullDaisyTarget = face => face==='F'?{...daisyGoal,F1:'#ff0d00',R1:daisyGoal.F1}:daisyGoal;
-const daisyCases = daisyExamples.map(([label,algorithm,captions],i)=>({label,algorithm,tokens:parseNotation(algorithm),start:applyTokens((i>=2?fullDaisyTarget:daisyTarget)(i===1||i===3?'F':'R'),invertTokens(parseNotation(algorithm))),captions,camera:i===3?{yaw:-.78,pitch:-.5}:lessonCamera}));
+const daisyCases = daisyExamples.map(([label,algorithm,captions],i)=>({label,algorithm,tokens:parseNotation(algorithm),start:applyTokens((i>=2?fullDaisyTarget:daisyTarget)(i===1||i===3?'F':'R'),invertTokens(parseNotation(algorithm))),captions,camera:i===3?{...lessonCamera,pitch:-.5}:lessonCamera}));
 const blockedStart = {...daisyCases[0].start,U5:'#ffffff',R1:'#1265ff'};
 daisyCases.splice(2,0,{label:'추가 상황 · 올릴 자리에 다른 흰색 엣지가 있을 때',algorithm:'U R',tokens:parseNotation('U R'),start:blockedStart,captions:['흰-빨 엣지가 올라갈 자리에 다른 흰색 엣지가 있습니다.','윗층을 돌려 올릴 자리를 비웁니다.','오른쪽 면을 돌려 흰-빨 엣지의 흰색을 위로 올립니다.'],camera:lessonCamera});
 
@@ -481,7 +506,7 @@ function fillNoteCubes(article,item){
  for(const holder of article.querySelectorAll('[data-note-example],[data-note-end]')){
   const example=noteExamples.find(e=>e.id===(holder.dataset.noteExample||holder.dataset.noteEnd));
   const states=noteExampleStates(example);
-  holder.append(lessonCube(holder.dataset.noteEnd?states.displayEnd:states.displayStart,{yaw:-.78,pitch:.65}));
+  holder.append(lessonCube(holder.dataset.noteEnd?states.displayEnd:states.displayStart,{yaw:-Math.PI/6,pitch:.65}));
  }
 }
 
@@ -540,7 +565,7 @@ advancedCases[4].push(
  makeAdvanced('edge-wrong-slot',4,'다른 위치에 들어간 엣지',[group('앞·왼쪽 엣지 꺼내기',leftInsert,true),group('옆 색을 센터에 맞추기','U2',true),group('오른쪽 제자리에 넣기',rightInsert)]),
  makeAdvanced('edge-out',4,'제자리에서 뒤집힌 엣지',[group('뒤집힌 엣지 꺼내기',rightInsert,true),group('옆 색을 센터에 맞추기','U2',true),group('바른 방향으로 다시 넣기',rightInsert)])
 );
-advancedCases[4][2].camera={yaw:.78,pitch:.52};
+advancedCases[4][2].camera={yaw:Math.PI/6,pitch:.52};
 // Find the U alignment that makes the dot case, rather than assuming a grip.
 for(const align of ['', 'U', 'U2', "U'"]){const c=makeAdvanced('cross-dot',5,'점 → ㄱ자 → 십자가',[group('일자 공식',`F ${twist} F'`,true),group('ㄱ자 정렬',align),group('ㄱ자 공식',`f ${twist} f'`)]);if([1,3,5,7].every(i=>c.start['U'+i]!==c.start.U4)){advancedCases[5].push(c);break;}}
 function solvedColors(state){return Object.entries(state).every(([id,color])=>color===state[id[0]+'4']);}
@@ -618,14 +643,14 @@ function fillAdvanced(article,item,c,symbols){
   const example=advancedCases[item.step][Number(holder.dataset.studyCase)],at=Number(holder.dataset.studyAt),view=holder.dataset.studyView;let colors=advancedColors(example,at);
   if(holder.hasAttribute('data-study-setup'))colors=applyTokens(colors,parseNotation("U'"));
   if(item.step===5&&view==='top')colors=Object.fromEntries(Object.entries(colors).map(([id,color])=>[id,id[0]==='U'&&color==='#fff100'?color:grey]));
-  holder.append(view==='top'||view==='arrows'?studyTop(colors,view==='arrows',item.step===7,symbols):lessonCube(colors,view==='below'?{yaw:-.78,pitch:-.55}:example.camera,null,symbols));
+  holder.append(view==='top'||view==='arrows'?studyTop(colors,view==='arrows',item.step===7,symbols):lessonCube(colors,view==='below'?{yaw:-Math.PI/6,pitch:-.55}:example.camera,null,symbols));
   if(item.step===6&&view==='below')highlightStickers(holder.querySelector('svg'),['D2','F8','R6'],'data-study-target');
   if(item.step===4&&Number(holder.dataset.studyCase)<2){addInsertionArrow(holder.querySelector('svg'),Number(holder.dataset.studyCase)===1);const label=document.createElement('small');label.className='insertion-label';label.textContent=Number(holder.dataset.studyCase)===1?'곡선 화살표: 왼쪽 빈자리로':'곡선 화살표: 오른쪽 빈자리로';holder.parentElement.querySelector('figcaption').append(label);}
  }
 
  for(const holder of article.querySelectorAll('[data-turn]'))holder.append(turnDiagram(parseNotation(holder.dataset.turn)[0]));
- for(const holder of article.querySelectorAll('[data-advanced-state]'))holder.append(lessonCube(advancedColors(c,Number(holder.dataset.advancedState)),c.step===6&&Number(holder.dataset.advancedState)>0&&Number(holder.dataset.advancedState)<c.tokens.length?{yaw:-.78,pitch:-.55}:lessonCamera,null,symbols));
- for(const holder of article.querySelectorAll('[data-advanced-goal]'))holder.append(lessonCube(advancedGoal(Number(holder.dataset.advancedGoal),c),{yaw:-.78,pitch:item.step<=4?-.55:.55},null,symbols));
+ for(const holder of article.querySelectorAll('[data-advanced-state]'))holder.append(lessonCube(advancedColors(c,Number(holder.dataset.advancedState)),c.step===6&&Number(holder.dataset.advancedState)>0&&Number(holder.dataset.advancedState)<c.tokens.length?{yaw:-Math.PI/6,pitch:-.55}:lessonCamera,null,symbols));
+ for(const holder of article.querySelectorAll('[data-advanced-goal]'))holder.append(lessonCube(advancedGoal(Number(holder.dataset.advancedGoal),c),{yaw:-Math.PI/6,pitch:item.step<=4?-.55:.55},null,symbols));
 }
 
 function addInsertionArrow(svg,left){
@@ -693,20 +718,20 @@ function makeArticle(item,index,printing=false){
   article.querySelector('.lesson-goal').replaceWith(preview);
   article.querySelector('.print-daisy-goal')?.remove();
  }
- for(const holder of article.querySelectorAll('[data-step]')){const n=Number(holder.dataset.step),svg=lessonCube(milestone(n),{yaw:-.78,pitch:n>=2&&n<=4?-.55:.55},null,showSymbols);
+ for(const holder of article.querySelectorAll('[data-step]')){const n=Number(holder.dataset.step),svg=lessonCube(milestone(n),{yaw:-Math.PI/6,pitch:n>=2&&n<=4?-.55:.55},null,showSymbols);
   const targets=cubeGeometry().filter(g=>{const p=g.position,k=p.filter(Boolean).length,face=g.id[0];return n===1?face==='U'&&k===2:n===2?p[1]===-1&&k===2:n===3?p[1]===-1&&k===3:n===4?p[1]===0&&k===2:n===5?face==='U'&&k===2:n===6?face==='U'&&k===3:n===7?p[1]===1&&k===3&&face!=='U':p[1]===1&&k===2&&face!=='U';}).map(g=>g.id);
   highlightStickers(svg,targets);
   holder.append(svg);
  }
- if(isDemo(item))for(const holder of article.querySelectorAll('[data-cube]')){const goal=holder.dataset.cube==='goal';holder.append(lessonCube(goal?(item.step===1?daisyGoal:crossGoal):caseFor(item).start,goal?{yaw:-.78,pitch:item.step===1?.55:-.55}:caseFor(item).camera,null,showSymbols));}
+ if(isDemo(item))for(const holder of article.querySelectorAll('[data-cube]')){const goal=holder.dataset.cube==='goal';holder.append(lessonCube(goal?(item.step===1?daisyGoal:crossGoal):caseFor(item).start,goal?{yaw:-Math.PI/6,pitch:item.step===1?.55:-.55}:caseFor(item).camera,null,showSymbols));}
  for(const holder of article.querySelectorAll('[data-daisy-case]')){const c=daisyCases[Number(holder.dataset.daisyCase)];holder.append(lessonCube(c.start,c.camera,null,showSymbols));}
- for(const holder of article.querySelectorAll('[data-cross-state]'))holder.append(lessonCube(applyTokens(crossCase.start,crossCase.tokens.slice(0,Number(holder.dataset.crossState))),holder.hasAttribute('data-below')?{yaw:-.78,pitch:-.55}:crossCase.camera,null,showSymbols));
+ for(const holder of article.querySelectorAll('[data-cross-state]'))holder.append(lessonCube(applyTokens(crossCase.start,crossCase.tokens.slice(0,Number(holder.dataset.crossState))),holder.hasAttribute('data-below')?{yaw:-Math.PI/6,pitch:-.55}:crossCase.camera,null,showSymbols));
  fillNoteCubes(article,item);
  fillAdvanced(article,item,item.step>=3?caseFor(item):null,showSymbols);
  if(item.kind==='notation'){
   for(const holder of article.querySelectorAll('[data-notation],.note-formula')){
    const notation=holder.dataset.notation||holder.querySelector('code').textContent.replaceAll('′',"'"),strip=document.createElement('div');strip.className='notation-diagrams';
-   for(const token of parseNotation(notation)){const box=document.createElement('span');box.append(turnDiagram(token));const label=document.createElement('small');label.textContent=token.move+(token.turns===3?'′':token.turns===2?'2':'');box.append(label);strip.append(box);}holder.append(strip);if(holder.classList.contains('note-formula'))holder.querySelector('code').remove();
+   for(const token of parseNotation(notation)){const box=document.createElement('span'),diagram=turnDiagram(token);box.append(diagram);const label=document.createElement('small');label.textContent=token.move+(token.turns===3?'′':token.turns===2?'2':'');box.append(label);strip.append(box);}holder.append(strip);if(holder.classList.contains('note-formula'))holder.querySelector('code').remove();
   }
   if(!printing)article.querySelectorAll('.note-formula').forEach((card,i)=>{const button=document.createElement('button');button.type='button';button.className='twist-play';button.textContent='▶ 시뮬레이터';button.setAttribute('aria-label',twistCases[i].label+' 시뮬레이터');button.onclick=()=>openSimulator(0,i);card.append(button);});
  }
