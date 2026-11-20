@@ -11,6 +11,7 @@
 <body>
   <nav id="controls" aria-label="슬라이드 이동">
     <a class="home-link" href="index.html">홈</a>
+    <a id="contents-link" href="#contents">초급목차</a>
     <button id="previous" type="button" aria-label="이전 슬라이드">←</button>
     <select id="page-picker" aria-label="페이지 선택"></select>
     <span id="counter"></span>
@@ -20,7 +21,13 @@
     <button id="print-settings" type="button">PDF / 인쇄</button>
     <button id="fullscreen" type="button">전체 화면</button>
   </nav>
-  <main id="slide" aria-label="초급해법 슬라이드"></main>
+  <main>
+    <section id="basic-contents" class="lesson-contents" aria-labelledby="contents-title" hidden>
+      <h1 id="contents-title" tabindex="-1">초급해법 목차</h1>
+      <ol id="contents-pages" class="contents-card" role="list"></ol>
+    </section>
+    <div id="slide" hidden></div>
+  </main>
   <div id="print-root"></div>
   <dialog id="shortcut-dialog" aria-labelledby="shortcut-title">
     <h2 id="shortcut-title">단축키</h2>

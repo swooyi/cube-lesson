@@ -5,52 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3×3 큐브 중급해법 · 스우이의 큐브 수업</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/css/index.css">
+  <link rel="stylesheet" href="assets/css/3x3_1.basic.css">
   <link rel="stylesheet" href="assets/css/3x3_2.intermediate.css">
   <link rel="stylesheet" href="assets/css/lesson-header.css">
 </head>
 <body>
-  <nav class="lesson-nav" aria-label="교재 이동">
-    <a href="index.html">홈</a>
-    <a href="#contents" id="contents-link">중급 목차</a>
-    <span class="page-navigation" id="topic-page-navigation">
-      <button id="topic-previous" type="button" aria-label="항목 내 이전 페이지">←</button>
-      <select id="topic-page-picker" aria-label="항목 내 페이지 선택"></select>
-      <span id="topic-counter" aria-live="polite"></span>
-      <button id="topic-next" type="button" aria-label="항목 내 다음 페이지">→</button>
-    </span>
+  <nav id="controls" aria-label="슬라이드 이동">
+    <a class="home-link" href="index.html">홈</a>
+    <a id="contents-link" href="#contents">중급목차</a>
+    <button id="previous" type="button" aria-label="이전 슬라이드">←</button>
+    <select id="page-picker" aria-label="페이지 선택"></select>
+    <span id="counter" aria-live="polite"></span>
+    <button id="next" type="button" aria-label="다음 슬라이드">→</button>
     <label class="header-symbols"><input id="face-symbols" type="checkbox"> 회전면 기호 표시</label>
     <button id="shortcuts" type="button">단축키</button>
-    <button id="print-topic" type="button">PDF / 인쇄</button>
+    <button id="print-settings" type="button">PDF / 인쇄</button>
     <button id="fullscreen" type="button">전체 화면</button>
   </nav>
   <main>
-    <section id="contents" class="home" aria-labelledby="contents-title">
-      <header class="home-heading">
-        <p class="eyebrow">3×3 큐브 · CUBE INTERMEDIATE</p>
-        <h1 id="contents-title" tabindex="-1">중급해법</h1>
-        <p class="intro">네 단계로 구성된 강의노트입니다.<br>학습할 항목을 선택하면 해당 강의노트로 이동합니다.</p>
-      </header>
-      <div class="courses" aria-label="중급해법 항목">
-        <a class="course topic" href="#cross"><span class="course-number">[1단계]</span><h2>Cross</h2><span class="course-action">강의노트 열기 <span aria-hidden="true">→</span></span></a>
-        <a class="course topic" href="#f2l"><span class="course-number">[2단계]</span><h2>유도 F2L</h2><span class="course-action">강의노트 열기 <span aria-hidden="true">→</span></span></a>
-        <a class="course topic" href="#oll"><span class="course-number">[3단계]</span><h2>2Look OLL</h2><span class="course-action">강의노트 열기 <span aria-hidden="true">→</span></span></a>
-        <a class="course topic" href="#pll"><span class="course-number">[4단계]</span><h2>2Look PLL</h2><span class="course-action">강의노트 열기 <span aria-hidden="true">→</span></span></a>
-      </div>
-      <p class="content-status">2Look OLL 강의노트를 제공합니다. 다른 항목의 세부 강의 내용은 준비 중입니다.</p>
+    <section class="lesson-contents" aria-labelledby="contents-title" hidden>
+      <h1 id="contents-title" tabindex="-1">중급해법 목차</h1>
+      <div id="contents-pages"></div>
     </section>
-    <div id="topic-view" hidden>
-      <nav class="topic-tabs" aria-label="학습 항목 선택">
-        <a href="#cross">[1단계] Cross</a><a href="#f2l">[2단계] 유도 F2L</a><a href="#oll">[3단계] 2Look OLL</a><a href="#pll">[4단계] 2Look PLL</a>
-      </nav>
-      <article class="paper" aria-labelledby="topic-title">
-        <header class="paper-heading"><div class="topline"><span id="step-label"></span><span>CUBE INTERMEDIATE</span></div><h1 id="topic-title" tabindex="-1"></h1></header>
-        <div class="page-content"><section class="empty-note"><h2>강의 내용 준비 중</h2><p>이 항목의 설명·사례 그림·공식·시뮬레이터는 추후 추가됩니다.</p></section></div>
-        <footer class="foot"><span>3×3 큐브 중급해법</span><span id="topic-footer"></span></footer>
-      </article>
-    </div>
+    <div id="slide" hidden></div>
   </main>
   <div id="print-root"></div>
+  <dialog id="simulator-dialog" aria-labelledby="simulator-title">
+    <div class="simulator-heading"><h2 id="simulator-title">시뮬레이터</h2><button id="close-simulator" type="button" aria-label="시뮬레이터 닫기">×</button></div>
+    <div id="simulator-content"></div>
+  </dialog>
   <dialog id="ocll-simulator" aria-labelledby="ocll-sim-title">
     <div class="ocll-sim-heading"><h2 id="ocll-sim-title">시뮬레이터</h2><button type="button" data-ocll-action="close" aria-label="시뮬레이터 닫기">×</button></div>
     <label class="ocll-case-select">사례 <select class="ocll-case-picker" aria-label="OCLL 사례 선택"></select></label>
@@ -63,7 +46,7 @@
   </dialog>
   <dialog id="shortcut-dialog" aria-labelledby="shortcut-title">
     <h2 id="shortcut-title">단축키</h2>
-    <dl><dt>← / →</dt><dd>현재 항목의 이전 / 다음 페이지</dd><dt>Space</dt><dd>현재 항목의 다음 페이지</dd><dt>↑ / ↓ · Page Up / Down</dt><dd>현재 페이지 스크롤</dd><dt>F</dt><dd>전체 화면</dd><dt>G</dt><dd>조작부 숨김 / 표시</dd><dt>H 또는 ?</dt><dd>단축키 목록</dd><dt>Esc</dt><dd>열린 창 닫기</dd></dl>
+    <dl><dt>← / →</dt><dd>이전 / 다음 페이지</dd><dt>Space</dt><dd>시뮬레이터 창: 다음 동작 / 본문: 다음 페이지</dd><dt>↑ / ↓ · Page Up / Down</dt><dd>현재 페이지 스크롤</dd><dt>F</dt><dd>전체 화면</dd><dt>G</dt><dd>조작부 숨김 / 표시</dd><dt>H 또는 ?</dt><dd>단축키 목록</dd><dt>Esc</dt><dd>열린 창 닫기</dd></dl>
     <p>선택 메뉴와 입력칸에서는 해당 항목의 키보드 조작을 우선합니다.</p>
     <button data-close="shortcut-dialog" type="button">닫기</button>
   </dialog>

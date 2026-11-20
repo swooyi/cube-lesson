@@ -8,22 +8,26 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
   const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const input=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/3x3_2.intermediate/ocll.json'),'utf8'));
-  await page.goto(pathToFileURL(path.resolve(__dirname,'../3x3_2.intermediate.html')).href+'#oll');await page.evaluate(()=>document.fonts.ready);
+  const lessonUrl=pathToFileURL(path.resolve(__dirname,'../3x3_2.intermediate.html')).href;
+  await page.goto(lessonUrl+'#oll/2');
+  assert.equal(await page.locator('#counter').textContent(),'10 / 12');
+  await page.goto(lessonUrl+'#oll');await page.locator('#slide .ocll-goal').waitFor();await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('#counter').textContent(),'09 / 12');
   const diagramCards=new Map();
   const action=name=>page.locator(`[data-ocll-action="${name}"]`);
   for(const [i,names] of [['L','T','H','Pi'],['Sune','AntiSune','U']].entries()){
-   if(i){await page.locator('#topic-next').click();await page.waitForFunction(()=>document.getElementById('topic-counter').textContent==='02 / 02');}
-   assert.deepEqual(await page.locator('#topic-view [data-ocll-case]').evaluateAll(es=>es.map(e=>e.dataset.ocllCase)),names);
-   assert.equal(await page.locator('#topic-view .ocll-goal').count(),i===0?1:0);
-   assert.equal(await page.locator('#topic-view .ocll-guide').count(),0);
-   assert.equal(await page.locator('#topic-view .ocll-repeat-note').count(),i===0?1:0);
+   if(i){await page.locator('#next').click();await page.waitForFunction(()=>document.getElementById('counter').textContent==='10 / 12');}
+   assert.deepEqual(await page.locator('#slide [data-ocll-case]').evaluateAll(es=>es.map(e=>e.dataset.ocllCase)),names);
+   assert.equal(await page.locator('#slide .ocll-goal').count(),i===0?1:0);
+   assert.equal(await page.locator('#slide .ocll-guide').count(),0);
+   assert.equal(await page.locator('#slide .ocll-repeat-note').count(),i===0?1:0);
    if(i===0){
     assert.equal(await page.locator('[data-ocll-case="H"] .ocll-alg-repeat .ocll-alg-group').textContent(),'R U R′ U′');
     assert.equal(await page.locator('[data-ocll-case="H"] .ocll-alg-multiplier').textContent(),'×3');
     assert.equal(await page.locator('[data-ocll-case="H"] .ocll-alg-group .ocll-alg-multiplier').count(),0);
    }
-   assert.ok(!(await page.locator('#topic-view').textContent()).match(/OLL\s*2[1-7]/));
-   assert.ok(await page.evaluate(()=>document.querySelector('#topic-view .page-content').getBoundingClientRect().bottom<document.querySelector('#topic-view .foot').getBoundingClientRect().top));
+   assert.ok(!(await page.locator('#slide').textContent()).match(/OLL\s*2[1-7]/));
+   assert.ok(await page.evaluate(()=>document.querySelector('#slide .page-content').getBoundingClientRect().bottom<document.querySelector('#slide .foot').getBoundingClientRect().top));
    for(const name of names){
     const c=input.cases.find(c=>c.name===name);
     assert.equal(await page.locator(`[data-ocll-cube="${name}"] [data-face-symbol]:visible`).count(),3,'start view always shows face symbols');
@@ -55,8 +59,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.ocll-sim-cube svg'));
    }
   }
-  await page.locator('#face-symbols').check();assert.ok(await page.locator('#topic-view [data-face-symbol]').count()>0);
-  await page.locator('#print-topic').click();await page.locator('#select-none').click();await page.locator('#print-options fieldset').nth(2).locator('legend button').click();await page.keyboard.press('Escape');
+  await page.locator('#face-symbols').check();assert.ok(await page.locator('#slide [data-face-symbol]').count()>0);
+  await page.locator('#print-settings').click();await page.locator('#select-none').click();await page.locator('#print-options button[data-group="6"]').click();await page.keyboard.press('Escape');
   await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));assert.equal(await page.locator('#print-root .paper').count(),2);assert.equal(await page.locator('#print-root [data-ocll-case]').count(),7);assert.equal(await page.locator('#print-root [data-ocll-open]').count(),0);
   for(const [name,html] of diagramCards)assert.equal(await page.locator(`#print-root [data-ocll-case="${name}"] .ocll-turn-groups`).innerHTML(),html,'body diagrams match print '+name);
   await page.emulateMedia({media:'print'});assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#print-root .paper')].every(p=>p.querySelector('.page-content').getBoundingClientRect().bottom<p.querySelector('.foot').getBoundingClientRect().top)));

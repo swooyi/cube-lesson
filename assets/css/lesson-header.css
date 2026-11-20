@@ -1,16 +1,14 @@
 /* 초급·중급 교재의 상단 조작부와 A4 본문 헤더 공통 양식 */
-#controls,.lesson-nav{position:fixed;inset:0 0 auto;z-index:10;min-height:62px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:10px 14px;background:#fffffff5;border-bottom:1px solid #dfe8ef;box-shadow:0 3px 12px #2030490d;font-size:15px}
+#controls{position:fixed;inset:0 0 auto;z-index:10;min-height:62px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:10px 14px;background:#fffffff5;border-bottom:1px solid #dfe8ef;box-shadow:0 3px 12px #2030490d;font-size:15px}
 body{padding-top:calc(var(--toolbar-height,62px) + 20px)}
-#controls a,#controls button,#controls select,.lesson-nav a,.lesson-nav button,.lesson-nav select{font:inherit;color:#203049;background:#fff;border:1px solid #bdcdd9;border-radius:7px;padding:8px 12px;text-decoration:none}
-#controls a:hover,#controls button:hover:not(:disabled),.lesson-nav a:hover,.lesson-nav button:hover:not(:disabled){background:#edf5fa}
-#controls :focus-visible,.lesson-nav :focus-visible{outline:3px solid #4e8eb7;outline-offset:2px}
-.lesson-nav button:disabled,.lesson-nav select:disabled{opacity:.4;cursor:default}.lesson-nav select{min-width:0;max-width:100%}.lesson-nav .page-navigation{display:contents}
-.lesson-nav #topic-page-picker{max-width:440px;min-width:180px;width:35vw}.lesson-nav #topic-counter{white-space:nowrap;font-size:13px;color:#687891}
-.header-symbols{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px}.lesson-nav input[type=checkbox]{accent-color:#527f9e;width:17px;height:17px;flex-shrink:0}.hide-controls .lesson-nav{visibility:hidden}
+#controls a,#controls button,#controls select{font:inherit;color:#203049;background:#fff;border:1px solid #bdcdd9;border-radius:7px;padding:8px 12px;text-decoration:none}
+#controls a:hover,#controls button:hover:not(:disabled){background:#edf5fa}
+#controls :focus-visible{outline:3px solid #4e8eb7;outline-offset:2px}
+.header-symbols{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px}
 .paper{padding-top:10mm}
 .paper>.page-content{padding-top:14px}
 .paper>header{border-bottom:1px solid #dfe8ef}
 .paper>header .topline{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#608da9}
 .paper>header h1{font-size:32px;line-height:1.22;letter-spacing:-.6px;margin:12px 0;word-break:keep-all}
-@media(max-width:700px){#controls,.lesson-nav{gap:6px;font-size:13px}#controls a,#controls button,.lesson-nav a,.lesson-nav button,.lesson-nav select{padding:6px 10px}.lesson-nav #topic-page-picker{width:calc(100% - 110px);max-width:none}.lesson-nav #topic-counter{display:none}}
-@media print{body{padding-top:0!important}#controls,.lesson-nav{display:none!important}}
+@media(max-width:700px){#controls{gap:6px;font-size:13px}#controls a,#controls button{padding:6px 10px}}
+@media print{body{padding-top:0!important}#controls{display:none!important}}

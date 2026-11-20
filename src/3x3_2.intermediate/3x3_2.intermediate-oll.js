@@ -24,7 +24,7 @@ const caseCard=name=>{
 export function ocllHtml(page){
  const first=page===0;
  const pairs=first?[['L · T',['L','T']],['H · Pi',['H','Pi']]]:[['Sune · AntiSune',['Sune','AntiSune']],['U',['U']]];
- return `<div class="ocll-lesson">${first?`<section class="ocll-goal"><figure><div data-ocll-goal></div><figcaption>완료 모습</figcaption></figure><div><b>노란 십자가에서 노란 면으로</b><p>초급 5단계로 노란 십자가를 만든 후 진행합니다. 그림과 같은 방향으로 잡고 해당 공식을 한 번 실행하여 노란 면을 완성합니다.</p></div></section>`:''}${pairs.map(([title,names])=>`<section class="ocll-group"><h2>${title}</h2>${title==='L · T'?'<p class="ocll-pair-note">서로 비슷한 두 모양을 비교하며 학습합니다.</p>':''}<div class="ocll-grid${names.length===1?' single':''}">${names.map(caseCard).join('')}</div></section>`).join('')}<p class="ocll-complete"><b>완료 확인</b> · 윗면 9칸이 모두 노란색이고 아래 두 층이 유지되면 완료입니다. 옆면 윗줄의 위치는 PLL에서 맞춥니다.</p></div>`;
+ return `<div class="ocll-lesson">${first?`<section class="ocll-goal"><figure><div data-ocll-goal></div><figcaption>완료 모습</figcaption></figure><div><b>노란 십자가에서 노란 면으로</b><p>5단계에서 노란 십자가를 만든 후 진행합니다. 그림과 같은 방향으로 잡고 해당 공식을 한 번 실행하여 노란 면을 완성합니다.</p></div></section>`:''}${pairs.map(([title,names])=>`<section class="ocll-group"><h2>${title}</h2>${title==='L · T'?'<p class="ocll-pair-note">서로 비슷한 두 모양을 비교하며 학습합니다.</p>':''}<div class="ocll-grid${names.length===1?' single':''}">${names.map(caseCard).join('')}</div></section>`).join('')}<p class="ocll-complete"><b>완료 확인</b> · 윗면 9칸이 모두 노란색이고 아래 두 층이 유지되면 완료입니다. 옆면 윗줄의 위치는 PLL에서 맞춥니다.</p></div>`;
 }
 export function fillOcll(root,symbols=false,interactive=true){
  for(const holder of root.querySelectorAll("[data-ocll-goal]"))holder.replaceChildren(coloredCube(ocllCases[0].states.at(-1),ocllCases[0].camera,null,symbols));

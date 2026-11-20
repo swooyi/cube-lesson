@@ -7,8 +7,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
  try{
   const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(pathToFileURL(path.resolve(__dirname,'../3x3_1.basic.html')).href);await page.evaluate(()=>document.fonts.ready);
-  assert.equal(await page.locator('#page-picker option').count(),11);
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../3x3_1.basic.html')).href+'#1');await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('#page-picker option:not([hidden])').count(),11);
   assert.equal(await page.locator('#counter').textContent(),'01 / 11');
   assert.equal(await page.locator('#controls #face-symbols').count(),1);
   let cases=0;
@@ -26,26 +26,22 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
    }
    if([7,9,10].includes(i)){assert.equal(await page.locator('#slide [data-study-view=top],#slide [data-study-view=arrows]').count(),0,'3D case views');assert.ok(await page.locator('#slide [data-study-case] [data-sticker]').count()>0,'3D stickers');}
    if(i===8)assert.equal(await page.locator('#slide [data-study-target]').count(),6,'working corner highlighted on both intermediate views');
-   if(i===3)assert.equal(await page.locator('#slide .open-simulator').count(),1,'one step 2 launch button');
-   if(i===4){
+   if(i===4)assert.equal(await page.locator('#slide .open-simulator').count(),1,'one step 2 launch button');
+   if(i===1){
     assert.ok(await page.evaluate(()=>{
-     const find=label=>document.querySelector('#slide svg[aria-label="'+label+'"]');
-     const path=svg=>svg.querySelector('.turn-arrow').getAttribute('d').match(/-?[\d.]+,-?[\d.]+/g);
-     for(const face of ['L','R','U','F']){const a=path(find(face+' 시계 회전')),b=path(find(face+' 반시계 회전'));if(JSON.stringify(a)!==JSON.stringify(b.reverse()))return false;}
-     const geometry=svg=>[...svg.querySelectorAll('[data-sticker]')].map(p=>p.dataset.sticker+':'+p.getAttribute('points')).join('|');
-     for(const face of ['L','U','D','F','B'])if(geometry(find(face+' 시계 회전'))!==geometry(find('R 시계 회전')))return false;
-     for(const move of ['x','y','z'])if(Number(find(move+' 시계 회전 · 전체').querySelector('.turn-arrow').getAttribute('stroke-width'))<=Number(find('R 시계 회전').querySelector('.turn-arrow').getAttribute('stroke-width')))return false;
-     if(document.querySelector('#slide .note-formula code'))return false;
-     return find('F 반 바퀴 회전').querySelectorAll('.turn-arrowhead').length===2;
-    }),'same arrow positions, reversed direction, double arrowhead');
+     const images=[...document.querySelectorAll('#slide svg[role="img"] > image')];
+     const variants=['R','L','U','D','F','B','x','y','z','F-prime','F2'];
+     return variants.every(move=>images.some(image=>image.getAttribute('href')==='assets/cubes/rotation-symbols.svg#turn-'+move))
+      && !document.querySelector('#slide .note-formula code');
+    }),'face, whole-cube, prime and double diagrams use the shared SVG');
     assert.equal(await page.locator('#slide .twist-play').count(),4);assert.equal(await page.locator('#slide .inline-twist').count(),0);
     for(let t=0;t<4;t++){await page.locator('#slide .twist-play').nth(t).click();assert.equal(await page.locator('#case-picker').inputValue(),String(t));await page.locator('#demo-next').click();await page.waitForFunction(()=>document.querySelector('#move-count').textContent==='1 / 4');await page.locator('#demo-end').click();assert.equal(await page.locator('#case-title').textContent(),'한 묶음 완료!');await page.locator('#demo-start').click();assert.equal(await page.locator('#move-count').textContent(),'0 / 4');await page.keyboard.press('Escape');}
 
    }
 
    const buttons=await page.locator('#slide .open-simulator').count();
-   if(i===1)assert.equal(buttons,0,'roadmap goals have no simulator');
-   if([2,3,5,6,7,8,9,10].includes(i)){
+   if(i===2)assert.equal(buttons,0,'roadmap goals have no simulator');
+   if(i>=3){
     assert.ok(buttons>0);await page.locator('#slide .open-simulator').first().click();
     assert.ok(await page.locator('#simulator-dialog').isVisible());
     const count=await page.locator('#case-picker option').count();
@@ -83,7 +79,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,11);
   await page.emulateMedia({media:'screen'});await page.keyboard.press('Escape');await page.setViewportSize({width:390,height:844});await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.locator('#slide .open-simulator').first().click();assert.ok(await page.evaluate(()=>{const r=document.querySelector('#simulator-dialog').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}));
-  await page.keyboard.press('Escape');await page.locator('#page-picker').selectOption('4');
+  await page.keyboard.press('Escape');await page.locator('#page-picker').selectOption('1');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'notation mobile width');
   await page.locator('#slide .twist-play').nth(2).click();
   assert.ok(await page.locator('#simulator-dialog').isVisible(),'mobile twist dialog');
