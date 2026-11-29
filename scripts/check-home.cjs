@@ -10,7 +10,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/seung/.cache/cod
   page.on('pageerror',e=>errors.push(e.message));
   const home=process.env.HOME_TEST_URL||pathToFileURL(path.resolve(__dirname,'../index.html')).href;
   await page.goto(home);await page.evaluate(()=>document.fonts.ready);
-  assert.equal(await page.locator('.courses .course').count(),2);
+  assert.equal(await page.locator('.courses .course').count(),4);
+  assert.equal(await page.locator('.ortega').getAttribute('href'),'2x2_1.ortega.html');
   assert.equal(await page.locator('.intermediate').getAttribute('href'),'3x3_2.intermediate.html');
   await page.keyboard.press('Tab');assert.ok(await page.locator('.basic').evaluate(e=>e===document.activeElement));
   await page.keyboard.press('Enter');await page.waitForURL('**/3x3_1.basic.html');

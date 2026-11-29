@@ -270,12 +270,12 @@ function renderSvg(view, colors, options = {}) {
 const ns='http://www.w3.org/2000/svg';
 function el(tag,attrs={}) {const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;}
 function colorsOf(state){return Object.fromEntries(Object.entries(state).map(([id,origin])=>[id,FACE_COLORS[origin[0]]]));}
-function cube3d(state, camera, animation=null, highlights=[], reuse=null) {
+function cube3d(state, camera, animation=null, highlights=[], reuse=null, size=3) {
   const svg=reuse||el('svg',{viewBox:'0 0 720 430',class:'main-cube',role:'img','aria-label':'3D 큐브 · 위 U, 앞 F, 오른쪽 R'});
   const project=p=>rotateCubePoint(rotateCubePoint(p,[0,1,0],camera.yaw),[1,0,0],camera.pitch);
-  const polygons=[]; const scale=93;
-  for(const piece of createCubePieces()) {
-    const moving=animation && cubeLayerMoves(piece.center,animation.token.move);
+  const polygons=[]; const scale=93*3/size;
+  for(const piece of createCubePieces(size)) {
+    const moving=animation && cubeLayerMoves(piece.center,animation.token.move,size);
     const transform=p=>project(moving?rotateCubePoint(p,cubeTurnAxis(animation.token.move),cubeTurnAngle(animation.token)*animation.fraction):p);
     for(const face of piece.faces) {
       if(transform(face.normal)[2]<=1e-7)continue;
@@ -318,8 +318,8 @@ function netSvg(state) {
 
 function moveLabel(token){return ({Fw:"f",Rw:"r",Lw:"l",Uw:"u",Dw:"d",Bw:"b"})[token.move]||token.move;}
 const viewIdentity=identityState();
-function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,faceSymbols=false,reuse=null) {
-  const svg=cube3d(viewIdentity,camera,animation,[],reuse);
+function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,faceSymbols=false,reuse=null,size=3) {
+  const svg=cube3d(size===3?viewIdentity:identityState(size),camera,animation,[],reuse,size);
   for(const label of svg.querySelectorAll('[data-face-symbol]'))label.remove();
   svg.setAttribute('viewBox','0 -65 720 560');
   svg.setAttribute('aria-label','단계별 큐브 상태');
@@ -343,6 +343,23 @@ function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,fac
   return svg;
 }
 
+
+function drawBackFace(holder, colors, size, animation=null) {
+  let figure = holder.querySelector('.back-face-view');
+  if (!figure) {
+    figure = document.createElement('figure');
+    figure.className = 'back-face-view';
+    const caption = document.createElement('figcaption');
+    caption.textContent = '뒷면 (B)';
+    figure.append(caption);
+    holder.append(figure);
+  }
+  const existing = figure.querySelector('svg');
+  const svg = coloredCube(colors, {yaw: Math.PI, pitch: 0}, animation, false, existing, size);
+  svg.setAttribute('viewBox', '155 10 410 410');
+  svg.setAttribute('aria-label', '뒤에서 본 B면');
+  if (!existing) figure.prepend(svg);
+}
 
 function renderTurnDiagram(token){
  const move=moveLabel(token),whole=/^[xyz]$/.test(move);
@@ -624,8 +641,8 @@ function setupLesson({slides,title,label,extraPlayer,resolvePage,showPhaseHeadin
  }
  function caseFor(item){return item.step>=3?advancedCases[item.step][caseSelections.get(item.step)||0]:item.step===1?daisyCases[selectedCase]:crossCase;}
  const twistCases=[['오른손 트위스트',"R U R' U'"],['오른손 역트위스트',"U R U' R'"],['왼손 트위스트',"L' U' L U"],['왼손 역트위스트',"U' L' U L"]].map(([label,notation])=>({label,tokens:parseNotation(notation),start:applyTokens(solvedState(),parseNotation('x2')),camera:lessonCamera,captions:['네 동작을 한 묶음으로 실행합니다.',...parseNotation(notation).map(t=>t.move+(t.turns===3?'′':'')+' 회전')]}));
- let selectedTwist=0;
- function activeCase(){if(demoItem?.kind==='notation')return twistCases[selectedTwist];return caseFor(demoItem||slides[current]);}
+ let selectedTwist=0,selectedCustomCase=0;
+ function activeCase(){if(demoItem?.cases)return demoItem.cases[selectedCustomCase];if(demoItem?.kind==='notation')return twistCases[selectedTwist];return caseFor(demoItem||slides[current]);}
  function isDemo(item){return !!item.step;}
  function demoHtml(){
   const icons={start:'M5 7h4v34H5zM10 24 27 7v34zm17 0L44 7v34z',prev:'M20 5 4 21l16 15v-9c14-2 22 6 22 17 5-15-2-29-22-30z',play:'M9 5v38l34-19z',next:'m28 5 16 16-16 15v-9C14 25 6 33 6 44 1 29 8 15 28 14z',end:'M39 7h4v34h-4zM38 24 21 7v34zm-17 0L4 7v34z'};
@@ -647,7 +664,7 @@ function setupLesson({slides,title,label,extraPlayer,resolvePage,showPhaseHeadin
   const heading=`${item.step?'['+item.step+'단계] ':''}${item.heading||item.title}`;
   article.innerHTML=`<header><div class="topline"><span>${item.step?`STEP ${String(item.step).padStart(2,'0')} / ${String(stepTitles.length).padStart(2,'0')}`:escapeHtml(title)}</span><span>${escapeHtml(label)}</span></div><h1 tabindex="-1">${escapeHtml(heading)}</h1></header><div class="page-content"></div><footer class="foot"><span>${escapeHtml(title)}</span><span>${String(index+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}</span></footer>`;
   const content=article.querySelector('.page-content');
-  if(item.render){item.render(content,showSymbols,printing);return article;}
+  if(item.render){item.render(content,showSymbols,printing,i=>openSimulator(item.step,i));return article;}
   content.innerHTML=item.kind==='roadmap'?roadmapHtml():isDemo(item)?lessonHtml(item,true):noteHtml(item);
   if(item.step){
    const n=item.step,complete=n===1?'노란 센터 주변에 흰 엣지 4개를 모읍니다.':n===2?'아래에 흰 십자가를 만들고, 엣지의 옆 색을 센터와 맞춥니다.':advancedInfo[n].complete;
@@ -707,12 +724,12 @@ function setupLesson({slides,title,label,extraPlayer,resolvePage,showPhaseHeadin
   document.getElementById('select-current').disabled=showingContents;
   }
  function openSimulator(step,caseIndex=0,at=0){
-  stopPlayback();lastDemoUi='';demoItem=step===0?slides.find(s=>s.kind==='notation'):slides.find(s=>s.step===step);if(step===0)selectedTwist=caseIndex;
-  if(step>=3)caseSelections.set(step,caseIndex);else if(step===1)selectedCase=caseIndex;
-  const cases=step===0?twistCases:step>=3?advancedCases[step]:step===1?daisyCases:[crossCase],c=activeCase();
+  stopPlayback();lastDemoUi='';demoItem=slides[current]?.cases?slides[current]:step===0?slides.find(s=>s.kind==='notation'):slides.find(s=>s.step===step);if(step===0)selectedTwist=caseIndex;
+  if(demoItem.cases)selectedCustomCase=caseIndex;else if(step>=3)caseSelections.set(step,caseIndex);else if(step===1)selectedCase=caseIndex;
+  const cases=demoItem.cases||(step===0?twistCases:step>=3?advancedCases[step]:step===1?daisyCases:[crossCase]),c=activeCase();
   moveIndex=Math.max(0,Math.min(at,c.tokens.length));camera={...c.camera};
   document.getElementById('simulator-title').textContent=step===0?'회전기호 · 트위스트':`[${step}단계] ${demoItem.title}`;
-  document.getElementById('simulator-content').innerHTML=`<label class="case-selector">시연<select id="case-picker">${cases.map((example,i)=>`<option value="${i}" ${i===caseIndex?'selected':''}>${escapeHtml(example.label)}</option>`).join('')}</select></label>${demoHtml()}${c.step||step===0?`<div id="formula-resizer" role="separator" tabindex="0" aria-label="공식 영역 높이 조절" aria-orientation="horizontal" aria-controls="formula-scroll"><span></span><small>드래그하여 공식 영역 높이 조절</small></div><div id="formula-scroll" tabindex="0" aria-label="세부 공식">${simulatorFormula(c)}</div>`:''}`;
+  document.getElementById('simulator-content').innerHTML=`<label class="case-selector">시연<select id="case-picker">${cases.map((example,i)=>`<option value="${i}" ${i===caseIndex?'selected':''}>${escapeHtml(example.label)}</option>`).join('')}</select></label>${demoHtml()}${demoItem.cases||c.step||step===0?`<div id="formula-resizer" role="separator" tabindex="0" aria-label="공식 영역 높이 조절" aria-orientation="horizontal" aria-controls="formula-scroll"><span></span><small>드래그하여 공식 영역 높이 조절</small></div><div id="formula-scroll" tabindex="0" aria-label="세부 공식">${simulatorFormula(c)}</div>`:''}`;
   fillAdvanced(document.getElementById('simulator-content'),demoItem,c,showSymbols);
   document.getElementById('case-picker').onchange=event=>openSimulator(step,Number(event.target.value));
   document.getElementById('demo-next').onclick=()=>moveDemo(1);document.getElementById('demo-prev').onclick=()=>moveDemo(-1);
@@ -755,16 +772,17 @@ function setupLesson({slides,title,label,extraPlayer,resolvePage,showPhaseHeadin
  function drawDemo(animation=null){
   const c=activeCase(),done=moveIndex===c.tokens.length;
   if(motion){const p=Math.min(1,motion.elapsed/rotationMs);animation={token:motion.token,fraction:p*p*(3-2*p)};}
-  let colors=demoColorCache.get(c);if(!colors){colors=new Map();demoColorCache.set(c,colors);}if(!colors.has(moveIndex))colors.set(moveIndex,c.step?advancedColors(c,moveIndex):applyTokens(c.start,c.tokens.slice(0,moveIndex)));
+  let colors=demoColorCache.get(c);if(!colors){colors=new Map();demoColorCache.set(c,colors);}if(!colors.has(moveIndex))colors.set(moveIndex,c.step?advancedColors(c,moveIndex):applyTokens(c.start,c.tokens.slice(0,moveIndex),c.size));
   const surface=document.getElementById('demo-cube'),existing=surface.firstElementChild;
-  const svg=lessonCube(colors.get(moveIndex),camera,animation,showSymbols,existing);if(!existing)surface.append(svg);
+  const svg=coloredCube(colors.get(moveIndex),camera,animation,showSymbols,existing,c.size);if(!existing)surface.append(svg);
+  if(c.camera?.showBackFace)drawBackFace(surface,colors.get(moveIndex),c.size,animation);
   const uiKey=`${c.label}/${moveIndex}/${!!motion}/${playing}`;if(uiKey===lastDemoUi)return;lastDemoUi=uiKey;
   document.getElementById('case-title').textContent=done?(demoItem.kind==='notation'?'한 묶음 완료!':'완성!'):c.label;
   document.querySelectorAll('#simulator-dialog [data-move-index]').forEach(e=>e.classList.toggle('active',Number(e.dataset.moveIndex)===moveIndex));
   let enteredGroup=null;
   document.querySelectorAll('#simulator-dialog .sim-formula-group').forEach(e=>{const active=moveIndex>=Number(e.dataset.groupStart)&&moveIndex<Number(e.dataset.groupEnd);if(active&&!e.classList.contains('active'))enteredGroup=e;e.classList.toggle('active',active);});
   if(enteredGroup){const pane=document.getElementById('formula-scroll'),bounds=enteredGroup.getBoundingClientRect(),viewport=pane.getBoundingClientRect();if(bounds.top<viewport.top||bounds.bottom>viewport.bottom)pane.scrollTop+=bounds.top-viewport.top-4;}
-  document.getElementById('move-caption').textContent=c.step?(done?c.complete:c.pauses.includes(moveIndex)?'잠시 관찰합니다. 다음 동작으로 다시 잡기를 진행합니다.':c.captions[moveIndex+1]):done?(demoItem.kind==='notation'?'네 동작을 모두 실행했습니다.':demoItem.step===1?'완성! 노란 센터 주변에 흰 꽃잎 4개가 모였습니다.':'완성! 아래쪽 흰 십자가와 옆면의 센터 색을 확인합니다.'):c.captions[moveIndex+1];
+  document.getElementById('move-caption').textContent=demoItem.cases?(done?c.complete:c.label+' / '+(moveIndex+1)+'번째 동작'):c.step?(done?c.complete:c.pauses.includes(moveIndex)?'잠시 관찰합니다. 다음 동작으로 다시 잡기를 진행합니다.':c.captions[moveIndex+1]):done?(demoItem.kind==='notation'?'네 동작을 모두 실행했습니다.':demoItem.step===1?'완성! 노란 센터 주변에 흰 꽃잎 4개가 모였습니다.':'완성! 아래쪽 흰 십자가와 옆면의 센터 색을 확인합니다.'):c.captions[moveIndex+1];
   document.getElementById('move-count').textContent=`${moveIndex} / ${c.tokens.length}`;
   document.getElementById('demo-prev').disabled=!!motion||moveIndex===0;document.getElementById('demo-next').disabled=!!motion||done;
   const play=document.getElementById('demo-play');play.setAttribute('aria-label',playing?'일시정지':'자동 재생');play.title=playing?'일시정지':'자동 재생';play.setAttribute('aria-pressed',String(playing));

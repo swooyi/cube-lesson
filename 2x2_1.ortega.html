@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2×2 오테가 해법 | 스우이의 큐브 수업</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/3x3_1.basic.css">
+  <link rel="stylesheet" href="assets/css/lesson-header.css">
+  <link rel="stylesheet" href="assets/css/2x2_1.ortega.css">
+</head>
+<body>
+  <nav id="controls" aria-label="슬라이드 이동">
+    <a class="home-link" href="index.html">홈</a>
+    <a id="contents-link" href="#contents">오테가 목차</a>
+    <button id="previous" type="button" aria-label="이전 슬라이드">←</button>
+    <select id="page-picker" aria-label="페이지 선택"></select>
+    <span id="counter"></span>
+    <button id="next" type="button" aria-label="다음 슬라이드">→</button>
+    <label class="header-symbols"><input id="face-symbols" type="checkbox"> 회전면 기호 표시</label>
+    <button id="shortcuts" type="button">단축키</button>
+    <button id="print-settings" type="button">PDF / 인쇄</button>
+    <button id="fullscreen" type="button">전체 화면</button>
+  </nav>
+  <main>
+    <section id="ortega-contents" class="lesson-contents" aria-labelledby="contents-title" hidden>
+      <h1 id="contents-title" tabindex="-1">2×2 오테가 해법 목차</h1>
+      <ol id="contents-pages" class="contents-card" role="list"></ol>
+    </section>
+    <div id="slide" hidden></div>
+  </main>
+  <div id="print-root"></div>
+  <dialog id="shortcut-dialog" aria-labelledby="shortcut-title">
+    <h2 id="shortcut-title">단축키</h2>
+    <dl><dt>← / →</dt><dd>이전 / 다음 페이지</dd><dt>Space</dt><dd>시뮬레이터에서는 다음 동작, 본문에서는 다음 페이지</dd><dt>↑ / ↓ / Page Up / Down</dt><dd>현재 페이지 스크롤</dd><dt>F</dt><dd>전체 화면</dd><dt>G</dt><dd>조작부 숨김 / 표시</dd><dt>H 또는 ?</dt><dd>단축키 목록</dd><dt>Esc</dt><dd>열린 창 닫기</dd></dl>
+    <p>선택 메뉴와 입력칸에서는 해당 항목의 키보드 조작을 우선합니다.</p>
+    <button data-close="shortcut-dialog">닫기</button>
+  </dialog>
+  <dialog id="print-dialog" aria-labelledby="print-title">
+    <h2 id="print-title">PDF / 인쇄</h2>
+    <p>슬라이드 하나를 A4 세로 한 장에 인쇄합니다.</p>
+    <div class="print-actions"><button id="select-all">전체 선택</button><button id="select-current">현재 페이지만</button><button id="select-none">선택 해제</button></div>
+    <div id="print-options"></div>
+    <p id="print-count" aria-live="polite"></p>
+    <p>인쇄 창에서 대상은 ‘PDF로 저장’, 용지는 A4, 배율은 100%로 설정합니다. 머리글·바닥글은 끕니다.</p>
+    <div class="dialog-actions"><button data-close="print-dialog">닫기</button><button id="start-print">선택한 페이지 인쇄</button></div>
+  </dialog>
+  <dialog id="simulator-dialog" aria-labelledby="simulator-title">
+    <div class="simulator-heading"><h2 id="simulator-title">시뮬레이터</h2><button id="close-simulator" type="button" aria-label="시뮬레이터 닫기">×</button></div>
+    <div id="simulator-content"></div>
+  </dialog>
+  <script src="assets/js/2x2_1.ortega.bundle.js"></script>
+</body>
+</html>

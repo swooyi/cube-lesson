@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.js",
-    "build": "node scripts/build-3x3_1.basic.js && node scripts/build-3x3_2.intermediate.js",
-    "test": "node scripts/verify-3x3_1.basic-lessons.js && node scripts/verify-3x3_2.intermediate-oll.js"
+    "build": "node scripts/build-3x3_1.basic.js && node scripts/build-3x3_2.intermediate.js && node scripts/build-2x2_1.ortega.js && node scripts/build-3x3_3.advanced.js",
+    "test": "node scripts/verify-3x3_1.basic-lessons.js && node scripts/verify-3x3_2.intermediate-oll.js && node scripts/verify-2x2_1.ortega.js"
   }
 }

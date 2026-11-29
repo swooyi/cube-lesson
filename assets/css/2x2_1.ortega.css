@@ -1,0 +1,50 @@
+.ortega-slide .page-content { font-size: 16px; line-height: 1.5; word-break: keep-all; }
+.ortega-slide h2 { margin: 16px 0 6px; font-size: 20px; }
+.ortega-slide h3 { margin: 0; font-size: 18px; }
+.ortega-slide p { margin: 6px 0 12px; }
+.ortega-slide figure { margin: 0; }
+.ortega-goal, .ortega-terms section { display: flex; align-items: center; gap: 18px; }
+.ortega-goal { padding: 8px 14px; border: 1px solid #dfe8ef; border-radius: 8px; background: #f4f8fb; }
+.ortega-goal figure { flex: 0 0 80px; }
+.ortega-goal svg, .ortega-terms svg { width: 100%; height: auto; display: block; }
+.ortega-goal p { margin: 2px 0; }
+.ortega-terms section { padding: 20px 0; border-bottom: 1px solid #dfe8ef; }
+.ortega-terms figure { flex: 0 0 160px; }
+.ortega-slide [data-face-symbol] { font-size: 47px; }
+.ortega-terms h2 { margin-top: 0; }
+.ortega-grid { display: grid; gap: 8px; }
+.ortega-case {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  grid-template-areas: "name hint" "views algorithm" "views moves";
+  align-items: center; column-gap: 10px;
+  border: 1px solid #dfe8ef; border-radius: 8px; padding: 7px 12px;
+}
+.ortega-case h3 { grid-area: name; }
+.ortega-case p { grid-area: hint; font-size: 14px; margin: 0; }
+.ortega-views { grid-area: views; height: 84px; display: flex; align-items: center; justify-content: center; position: relative; }
+.ortega-views > :is(img,svg) { height: 100%; width: 50%; }
+.ortega-views > svg:first-child { width: 84px; }
+.back-face-view { margin: 0; text-align: center; font-size: 12px; line-height: 1.2; }
+.back-face-view svg { display: block; width: 100%; }
+.ortega-views .back-face-view { order: -1; flex: 0 0 54px; }
+#demo-cube:has(.back-face-view) { display: flex; align-items: center; }
+#demo-cube:has(.back-face-view) > svg { flex: 1; min-width: 0; }
+#demo-cube .back-face-view { flex: 0 0 min(20%, 106px); margin-right: 8px; }
+#demo-cube .back-face-view svg { height: auto; max-height: 18vh; }
+.ortega-views button { position: absolute; right: 0; bottom: 0; padding: 0; width: 32px; height: 32px; border: 1px solid #bdcdd9; border-radius: 50%; color: #335f7c; background: #f6f9fc; cursor: pointer; }
+.ortega-alg { grid-area: algorithm; display: block; font-size: 17px; line-height: 1.4; word-break: normal; }
+.ortega-moves { display: flex; flex-wrap: wrap; gap: 2px; align-items: end; }
+.ortega-case .ortega-moves { grid-area: moves; gap: 1px; margin-top: 2px; background: #edf4f8; border-radius: 5px; padding: 4px; }
+.ortega-moves > span { width: 48px; text-align: center; }
+.ortega-moves svg { display: block; width: 100%; height: auto; }
+.ortega-moves small { display: block; font-size: 14px; line-height: 1.2; }
+.ortega-notation .ortega-moves { gap: 8px; padding: 10px; background: #f4f8fb; border-radius: 6px; }
+.ortega-notation .ortega-moves > span { width: 104px; }
+.ortega-notation .ortega-moves small { font-size: 17px; }
+.ortega-slide .ortega-tip { padding: 10px 14px; margin-top: 15px; border-left: 3px solid #8db3ca; background: #f4f8fb; }
+.ortega-footnote a { color: #456a82; font-size: 13px; }
+#page-picker { max-width: min(280px,58vw); }
+#simulator-dialog .move-card { width: 88px; }
+#simulator-dialog .move-card > span { width: 84px; height: 84px; }
+

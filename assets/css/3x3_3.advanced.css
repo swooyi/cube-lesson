@@ -1,0 +1,14 @@
+.cfop-slide .page-content { font-size: 16px; line-height: 1.5; word-break: keep-all; }
+.cfop-slide h2 { font-size: 21px; margin: 15px 0 5px; }
+.cfop-slide p { margin: 4px 0 12px; }
+.cfop-target { display: flex; align-items: center; gap: 14px; background: #f4f8fb; padding: 8px 14px; border-radius: 8px; }
+.cfop-target figure { margin: 0; width: 116px; flex: none; }
+.cfop-target svg { display: block; width: 100%; height: auto; }
+.cfop-target h2 { margin-top: 0; }
+.ocll-views img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#simulator-dialog .move-card > span { display: none; }
+#simulator-dialog .move-card { width: auto; min-width: 36px; padding: 4px; }
+#page-picker { max-width: min(275px,55vw); }
+#cfop-contents li:nth-child(2) { --phase: #cbdcc6; }
+#cfop-contents li:nth-child(3) { --phase: #eddfac; }
+#cfop-contents li:nth-child(4) { --phase: #dfcce3; }

@@ -4,12 +4,12 @@ import {renderSvg,roundedPath} from '../../vendor/cube/cube-svg.js';
 const ns='http://www.w3.org/2000/svg';
 export function el(tag,attrs={}) {const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;}
 export function colorsOf(state){return Object.fromEntries(Object.entries(state).map(([id,origin])=>[id,FACE_COLORS[origin[0]]]));}
-export function cube3d(state, camera, animation=null, highlights=[], reuse=null) {
+export function cube3d(state, camera, animation=null, highlights=[], reuse=null, size=3) {
   const svg=reuse||el('svg',{viewBox:'0 0 720 430',class:'main-cube',role:'img','aria-label':'3D 큐브 · 위 U, 앞 F, 오른쪽 R'});
   const project=p=>rotateCubePoint(rotateCubePoint(p,[0,1,0],camera.yaw),[1,0,0],camera.pitch);
-  const polygons=[]; const scale=93;
-  for(const piece of createCubePieces()) {
-    const moving=animation && cubeLayerMoves(piece.center,animation.token.move);
+  const polygons=[]; const scale=93*3/size;
+  for(const piece of createCubePieces(size)) {
+    const moving=animation && cubeLayerMoves(piece.center,animation.token.move,size);
     const transform=p=>project(moving?rotateCubePoint(p,cubeTurnAxis(animation.token.move),cubeTurnAngle(animation.token)*animation.fraction):p);
     for(const face of piece.faces) {
       if(transform(face.normal)[2]<=1e-7)continue;
@@ -52,8 +52,8 @@ export function netSvg(state) {
 
 export function moveLabel(token){return ({Fw:"f",Rw:"r",Lw:"l",Uw:"u",Dw:"d",Bw:"b"})[token.move]||token.move;}
 const viewIdentity=identityState();
-export function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,faceSymbols=false,reuse=null) {
-  const svg=cube3d(viewIdentity,camera,animation,[],reuse);
+export function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,faceSymbols=false,reuse=null,size=3) {
+  const svg=cube3d(size===3?viewIdentity:identityState(size),camera,animation,[],reuse,size);
   for(const label of svg.querySelectorAll('[data-face-symbol]'))label.remove();
   svg.setAttribute('viewBox','0 -65 720 560');
   svg.setAttribute('aria-label','단계별 큐브 상태');
@@ -77,6 +77,23 @@ export function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=n
   return svg;
 }
 
+
+export function drawBackFace(holder, colors, size, animation=null) {
+  let figure = holder.querySelector('.back-face-view');
+  if (!figure) {
+    figure = document.createElement('figure');
+    figure.className = 'back-face-view';
+    const caption = document.createElement('figcaption');
+    caption.textContent = '뒷면 (B)';
+    figure.append(caption);
+    holder.append(figure);
+  }
+  const existing = figure.querySelector('svg');
+  const svg = coloredCube(colors, {yaw: Math.PI, pitch: 0}, animation, false, existing, size);
+  svg.setAttribute('viewBox', '155 10 410 410');
+  svg.setAttribute('aria-label', '뒤에서 본 B면');
+  if (!existing) figure.prepend(svg);
+}
 
 export function renderTurnDiagram(token){
  const move=moveLabel(token),whole=/^[xyz]$/.test(move);
