@@ -1,8 +1,9 @@
-# 3×3 큐브 수업
+# 스우이의 큐브 수업
 
 ## 홈과 교재
 
-- `index.html`: 초급해법·중급해법 선택 홈.
+- `index.html`에서 3×3 초급, 3×3 중급, 2×2 오테가 해법을 선택합니다.
+- [2×2 오테가 해법](2x2_1.ortega.html)은 용어와 회전기호, 흰색 면 만들기, OLL 7사례, PBL 6사례를 7쪽에 담았습니다. OLL 판별 그림은 지정된 `image-simulator-engine/image-gen-3x3.html`의 2×2 LL 보기로 생성했습니다.
 - `3x3_1.basic.html`을 열면 초급해법 11쪽의 세로 목차가 표시됩니다. 상단 ‘초급목차’로 목차에, ‘홈’으로 교재 선택 화면에 돌아갑니다.
 - `3x3_2.intermediate.html`은 초급과 같은 목차, 기본 설명 및 해법 1~5단계와 7~8단계를 제공합니다. 6단계의 2Look OLL은 두 페이지에 걸쳐 OCLL 7사례를 설명합니다. 전체 12쪽을 순서대로 넘길 수 있으며, 목차의 단계 링크는 해당 단계의 첫 페이지로 이동합니다. PDF / 인쇄에서 전체, 현재 페이지, 개별 페이지 또는 단계 묶음을 선택할 수 있습니다.
 
@@ -12,8 +13,8 @@
 
 - `index.html`을 Chrome/Edge에서 직접 열거나 `npm start` 후 `http://127.0.0.1:4173`에 접속합니다.
 - 초급 교재는 `3x3_1.basic.html`로 직접 열 수 있습니다. `3x3_1.basic.html#8`은 8번째 페이지로 진입합니다.
-- `npm run build`: 초급·중급 원본으로 각 교재의 `assets/js/*.bundle.js`를 생성합니다.
-- `npm test`: 초급 사례와 중급 OCLL의 시작·완료 상태·색상 마스킹을 검증합니다.
+- `npm run build`로 세 교재의 실행 번들을 생성합니다.
+- `npm test`로 3×3 초급과 중급 OCLL 사례, 오테가의 흰색 코너 삽입, OLL 판별 그림, PBL 쌍의 위치와 완료 상태를 검증합니다.
 - `node scripts/check-3x3_2.intermediate-oll.cjs`: 중급 OCLL의 원본 이미지·공식, 학습 순서·시뮬레이터·2쪽 인쇄·모바일을 검증합니다.
 - `node scripts/check-3x3_1.basic-advanced.cjs`: 시뮬레이터·모바일·A4 11쪽 인쇄를 검증합니다.
 - `node scripts/check-home.cjs`로 두 교재의 목차, 중급의 연속 이동, 모바일 화면과 전체 12쪽 인쇄를 검증합니다.
