@@ -1,3 +1,5 @@
+import {renderSvg} from '../../vendor/cube/cube-svg.js';
+import {algorithmHtml,algorithmDiagrams,fillAlgorithmDiagrams,copyButton,addGroupCopy} from '../shared/algorithm.js';
 import {setupLesson} from '../shared/lesson.js';
 import {applyTokens, cubeGeometry, parseNotation, solvedState} from '../../vendor/cube/cube-engine.js';
 import {lessonCamera, lessonCube, highlightStickers} from '../3x3_1.basic/3x3_1.basic-lessons.js';
@@ -16,12 +18,14 @@ const pllGroups = [
 ];
 
 const pllBase = Object.fromEntries(cubeGeometry().map(({id}) => [id, pllInput.palette[id[0]]]));
-function pllExample(label) {
-  const {algorithm, setup, alignment} = pllInput.cases[label];
+function pllExample(label, uPrime = false) {
+  const source = pllInput.cases[label];
+  const {algorithm, setup, alignment} = uPrime ? source.uPrime : source;
   const tokens = parseNotation(algorithm.replace(/[()]/g, ''));
   if (alignment) tokens.push(...parseNotation(alignment));
   const start = applyTokens(pllBase, parseNotation(setup.replace(/[()]/g, '')));
-  return {label, setup, algorithm, alignment, tokens, start, camera: lessonCamera, complete: '여섯 면이 모두 완성되었습니다.'};
+  const svg = uPrime ? renderSvg('ll', start).outerHTML : undefined;
+  return {label, uPrime, svg, setup, algorithm, alignment, tokens, start, camera: lessonCamera, complete: '여섯 면이 모두 완성되었습니다.'};
 }
 
 function cfopTarget(step, symbols) {
@@ -65,15 +69,32 @@ function cfopPage(step, cases, showGoal = true) {
         const card = document.createElement('section');
         card.className = 'ocll-card';
         card.innerHTML = '<h3>'+c.label+'</h3><div class="ocll-views"><figure><div><img src="assets/cubes/pll/'+c.label+'.svg" alt="'+c.label+' 윗면 판별 그림"></div><figcaption>윗면 (아래쪽이 앞면)</figcaption></figure><figure class="ocll-launch"><div data-ocll-cube></div><figcaption>시작 모습</figcaption></figure></div><p class="ocll-setup"><b>Setup</b> '+c.setup.replaceAll("'2","2").replaceAll("'",'′')+'</p><p class="ocll-alg"></p>';
-        card.querySelector('[data-ocll-cube]').append(lessonCube(c.start, lessonCamera, null, symbols));
-        for (const part of c.algorithm.match(/\([^)]*\)|[^()]+/g)) {
-          const moves = part.replace(/[()]/g,'').trim();
-          if (!moves) continue;
-          const group = document.createElement('span');
-          group.className = 'ocll-alg-group';
-          group.textContent = moves.replaceAll("'",'′');
-          card.querySelector('.ocll-alg').append(group);
+        if (c.uPrime) {
+          card.querySelector('img').src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.svg);
+          card.insertAdjacentHTML('beforeend','<p class="ocll-repeat-note">U 공식의 시작 자세에서 y로 돌려 주황색 센터를 앞으로 둡니다.</p>');
         }
+        if (c.label === 'Z' && !printing) {
+          const picker = document.createElement('select');
+          picker.setAttribute('aria-label','Z펌 공식 선택');
+          picker.className = 'z-variant';
+          picker.append(new Option('U 공식','U'),new Option('U′ 공식','prime'));
+          picker.value = c.uPrime ? 'prime' : 'U';
+          picker.onchange = () => {
+            cases[i+offset] = pllExample('Z',picker.value === 'prime');
+            root.replaceChildren();
+            this.render(root,symbols,false,launch);
+            root.querySelector('.z-variant').focus({preventScroll:true});
+          };
+          card.querySelector('h3').append(picker);
+        }
+        card.querySelector('[data-ocll-cube]').append(lessonCube(c.start, lessonCamera, null, symbols));
+        card.querySelector('.ocll-alg').innerHTML = algorithmHtml(c.algorithm);
+        const turns = document.createElement('div');
+        turns.className = 'ocll-turn-groups';
+        turns.innerHTML = algorithmDiagrams(c.algorithm);
+        if (c.alignment) turns.insertAdjacentHTML('beforeend', algorithmDiagrams(c.alignment));
+        fillAlgorithmDiagrams(turns);
+        card.append(turns);
         if (c.alignment) {
           const note = document.createElement('p');
           note.className = 'ocll-repeat-note';
@@ -81,6 +102,7 @@ function cfopPage(step, cases, showGoal = true) {
           card.append(note);
         }
         if (!printing) {
+          card.querySelector('h3').append(copyButton(c,card));
           const button = document.createElement('button');
           button.className = 'open-ocll';
           button.type = 'button';
@@ -91,10 +113,11 @@ function cfopPage(step, cases, showGoal = true) {
         }
         section.querySelector('.ocll-grid').append(card);
       }
+      if (!printing) addGroupCopy(section.querySelector('h2'),section);
     }
   }};
 }
 
 const cfopSlides = [1,2,3].map(step => cfopPage(step));
-for (const [index, group] of pllGroups.entries()) cfopSlides.push(cfopPage(4, group.map(pllExample), index === 0));
+for (const [index, group] of pllGroups.entries()) cfopSlides.push(cfopPage(4, group.map(label => pllExample(label)), index === 0));
 setupLesson({slides: cfopSlides, title: '3×3 CFOP 해법', label: 'CFOP'});

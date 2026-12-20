@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {applyTokens,parseNotation,invertTokens,identityState} from '../vendor/cube/cube-engine.js';
 globalThis.ocllInput=JSON.parse(await readFile(new URL('../data/3x3_2.intermediate/ocll.json',import.meta.url),'utf8'));
-const {ocllCases}=await import('../src/3x3_2.intermediate/3x3_2.intermediate-oll.js');
+globalThis.cornerInput=JSON.parse(await readFile(new URL('../data/3x3_2.intermediate/corners.json',import.meta.url),'utf8'));
+const {ocllCases,cornerCases}=await import('../src/3x3_2.intermediate/3x3_2.intermediate-oll.js');
 assert.deepEqual(ocllCases.map(c=>c.name),['H','Pi','U','T','L','AntiSune','Sune']);
 assert.deepEqual(parseNotation("f f'"),parseNotation("Fw Fw'"),'f retains wide-turn direction');
 assert.deepEqual(ocllCases.find(c=>c.name==='H').tokens,parseNotation("F R U R' U' R U R' U' R U R' U' F'"),'H repeats the four moves three times');
@@ -20,3 +21,15 @@ for(const c of ocllCases){
  assert.deepEqual(c.states.at(-1),applyTokens(c.start,c.tokens),c.name+' final simulator state');
 }
 console.log('PASS: seven OCLL cases; inverse setups, H repetition, matching LL diagrams, yellow-cross prerequisites, yellow-face completion and F2L preservation');
+
+assert.deepEqual(cornerCases.map(c=>c.sourceId),['11','20']);
+for(const c of cornerCases){
+ const pairs=[...'FRBL'].filter(f=>c.start[f+0]===c.start[f+2]);
+ assert.deepEqual(pairs,c.sourceId==='11'?['L']:[]);
+ assert.deepEqual(parseNotation(c.setup),invertTokens(c.tokens));
+ assert.deepEqual(c.states.at(-1),c.image.base);
+ const stickers=[...c.svg.matchAll(/fill="([^"]+)" data-sticker="([^"]+)"/g)];
+ assert.equal(stickers.length,21);
+ for(const [,color,id] of stickers)assert.equal(color,c.start[id]);
+}
+console.log('PASS: both corner cases, recognition, diagrams and solutions');

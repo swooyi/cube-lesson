@@ -92,7 +92,11 @@
     },
     "Z": {
       "algorithm": "(M2 U) (M2 U) (M' U2) M2 (U2 M')",
-      "setup": "M U'2 M'2 U'2 M U' M'2 U' M'2"
+      "setup": "M U'2 M'2 U'2 M U' M'2 U' M'2",
+      "uPrime": {
+        "algorithm": "(M2 U') (M2 U') (M' U2) M2 (U2 M')",
+        "setup": "M U2 M2 U2 M U' M2 U' M2 y"
+      }
     }
   }
 }

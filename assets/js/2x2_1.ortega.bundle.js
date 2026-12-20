@@ -625,7 +625,7 @@ const phaseCodes=['CROSS','F2L','OLL','PLL'];
 function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function pageName(item){return `${item.step?'['+item.step+'단계] ':''}${item.title}${item.subtitle?' · '+item.subtitle:''}`;}
 function menuName(item){return `${item.step?'['+item.step+'단계] ':''}${item.menuTitle||item.title}`;}
-function setupLesson({slides,title,label,extraPlayer,resolvePage,showPhaseHeadings=false}){
+function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,resolvePage,showPhaseHeadings=false}){
  const contentsPages=slides.map((item,index)=>({item,index})).filter(({item,index})=>!item.step||slides.findIndex(s=>s.step===item.step)===index);
  const stepTitles=contentsPages.map(({item})=>item).filter(s=>s.step);
  const slide=document.getElementById('slide'),picker=document.getElementById('page-picker');
@@ -688,7 +688,7 @@ function setupLesson({slides,title,label,extraPlayer,resolvePage,showPhaseHeadin
     const notation=holder.dataset.notation||holder.querySelector('code').textContent.replaceAll('′',"'"),strip=document.createElement('div');strip.className='notation-diagrams';
     for(const token of parseNotation(notation)){const box=document.createElement('span'),diagram=turnDiagram(token);box.append(diagram);const label=document.createElement('small');label.textContent=token.move+(token.turns===3?'′':token.turns===2?'2':'');box.append(label);strip.append(box);}holder.append(strip);if(holder.classList.contains('note-formula'))holder.querySelector('code').remove();
    }
-   if(!printing)article.querySelectorAll('.note-formula').forEach((card,i)=>{const button=document.createElement('button');button.type='button';button.className='twist-play';button.textContent='▶ 시뮬레이터';button.setAttribute('aria-label',twistCases[i].label+' 시뮬레이터');button.onclick=()=>openSimulator(0,i);card.append(button);});
+   if(!printing)article.querySelectorAll('.note-formula').forEach((card,i)=>{const button=document.createElement('button');button.type='button';button.className='twist-play';button.textContent='▶ 시뮬레이터';button.setAttribute('aria-label',twistCases[i].label+' 시뮬레이터');button.onclick=()=>openSimulator(0,i);card.append(button);if(copyButton)card.append(copyButton(twistCases[i]));});
   }
   if(item.kind==='intro'){article.querySelectorAll('.note-terms section').forEach((section,i)=>{const colors=Object.fromEntries(cubeGeometry().map(sticker=>[sticker.id,sticker.position.filter(Boolean).length===i+1?solvedState()[sticker.id]:'#424242']));const holder=document.createElement('div');holder.className='term-cube';holder.append(lessonCube(colors));section.prepend(holder);});}
   if(!printing){
@@ -702,7 +702,12 @@ function setupLesson({slides,title,label,extraPlayer,resolvePage,showPhaseHeadin
     if(holder.dataset.advancedState!==undefined&&Number(holder.dataset.advancedState)===c.tokens.length)continue;
     const at=holder.dataset.studyAt!==undefined?Number(holder.dataset.studyAt):holder.dataset.crossState!==undefined?Number(holder.dataset.crossState):holder.dataset.advancedState!==undefined?Number(holder.dataset.advancedState):holder.dataset.cube==='goal'||holder.hasAttribute('data-advanced-goal')||holder.hasAttribute('data-step')?c.tokens.length:0;
     const button=document.createElement('button');button.type='button';button.className='open-simulator';button.setAttribute('aria-label',`${step}단계 ${c.label} 시뮬레이터 보기`);button.title='시뮬레이터 보기';button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>';button.onclick=()=>openSimulator(step,caseIndex,at);holder.classList.add('simulator-image');holder.append(button);
+    if(copyButton){
+     const target=holder.hasAttribute('data-daisy-case')?holder.parentElement.querySelector('h2'):holder.closest('section')?.querySelector('h3')||holder.closest('.corner-recovery')?.querySelector('b')||holder;
+     target.append(copyButton(c,holder));
+    }
    }
+   addCopyGroups?.(article);
   }
   return article;
  }

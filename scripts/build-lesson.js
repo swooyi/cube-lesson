@@ -12,6 +12,14 @@ export async function buildLesson(name, modules, inputs = {}) {
   ];
   const templates = ['1단계','2단계','2단계 방법수정'].map(file => readJson('data/3x3_1.basic/'+file+'.json'));
   const data = {...inputs, templateInputs: await Promise.all(templates)};
+  // Keep canvas exports origin-clean when opening the lesson via file://.
+  if (modules.includes('../shared/algorithm')) {
+    data.turnSheet = await read('assets/cubes/rotation-symbols.svg');
+    if (inputs.pllInput) {
+      data.pllViews = Object.fromEntries(await Promise.all(Object.keys(inputs.pllInput.cases).map(async label =>
+        [label,await read('assets/cubes/pll/'+label+'.svg')])));
+    }
+  }
   const declarations = Object.entries(data).map(([key,value]) => 'const '+key+'='+JSON.stringify(value)+';');
   const sources = await Promise.all([...common,...modules.map(file => 'src/'+name+'/'+file+'.js')].map(read));
   const body = sources.map(source => source.replace(/^import .*?;\r?\n/gm,'').replace(/^export /gm,''));
