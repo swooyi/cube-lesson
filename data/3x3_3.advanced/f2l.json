@@ -1,0 +1,260 @@
+{
+  "groups": [
+    {
+      "title": "기본 삽입",
+      "fill": "#fff1bc",
+      "hint": "흰색 코너와 엣지가 함께 들어갈 수 있는지 확인합니다. 초록색과 주황색 센터 사이가 목표 슬롯입니다.",
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "흰색 오른쪽",
+      "fill": "#d4e5ff",
+      "hint": "코너의 흰색이 오른쪽을 보도록 놓습니다. 윗면에서 엣지의 위치와 위를 보는 색을 비교합니다.",
+      "ids": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "title": "흰색 위쪽",
+      "fill": "#e6dffa",
+      "hint": "코너의 흰색이 위를 봅니다. 엣지가 코너와 붙어 있는지 확인하고 엣지의 윗면 색을 비교합니다.",
+      "ids": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "title": "흰색 앞쪽",
+      "fill": "#dff1cd",
+      "hint": "코너의 흰색이 앞을 보도록 놓습니다. 윗면에서 엣지의 위치와 위를 보는 색을 비교합니다.",
+      "ids": [
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    },
+    {
+      "title": "코너만 슬롯 안",
+      "fill": "#ffe2c1",
+      "hint": "코너는 오른쪽 앞의 아래층에 있고 엣지는 윗층에 있습니다. 코너의 흰색 방향과 엣지의 윗면 색을 확인합니다.",
+      "ids": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "title": "두 조각 모두 슬롯 안",
+      "fill": "#ffd7d4",
+      "hint": "두 조각이 모두 오른쪽 앞 슬롯에 있습니다. 엣지의 앞면 색이 센터와 같은지, 코너의 흰색은 어느 쪽을 보는지 확인합니다.",
+      "ids": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "title": "엣지만 슬롯 안",
+      "fill": "#cef0e6",
+      "hint": "엣지는 오른쪽 앞 슬롯에 있고 코너는 윗층에 있습니다. 엣지의 앞면 색과 코너의 흰색 방향을 비교합니다.",
+      "ids": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
+    }
+  ],
+  "cases": {
+    "1": {
+      "setup": "F R' F' R",
+      "algorithm": "U R U' R'"
+    },
+    "2": {
+      "setup": "R' F R F'",
+      "algorithm": "F R' F' R"
+    },
+    "3": {
+      "setup": "F' U F",
+      "algorithm": "F' U' F"
+    },
+    "4": {
+      "setup": "R U' R'",
+      "algorithm": "R U R'"
+    },
+    "5": {
+      "setup": "R U R' U'2 R U' R' U",
+      "algorithm": "U' R U R' U2 R U' R'"
+    },
+    "6": {
+      "setup": "F' U' F U'2 F' U F U'",
+      "algorithm": "U' r U' R' U R U r'"
+    },
+    "7": {
+      "setup": "R U R' U'2 R U'2 R' U",
+      "algorithm": "U' R U2 R' U' R U2 R'"
+    },
+    "8": {
+      "setup": "r' U' R2 U' R'2 U'2 r",
+      "algorithm": "r' U2 R2 U R2 U r"
+    },
+    "9": {
+      "setup": "F' U F U' R U R' U",
+      "algorithm": "U' R U' R' U F' U' F"
+    },
+    "10": {
+      "setup": "R U' R' U' R U' R' U",
+      "algorithm": "U' R U R' U R U R'"
+    },
+    "11": {
+      "setup": "F' U F U' R U'2 R' U",
+      "algorithm": "U' R U2 R' U F' U' F"
+    },
+    "12": {
+      "setup": "R U R' U'2 R U R' U' R U R'",
+      "algorithm": "R U' R' U R U' R' U2 R U' R'"
+    },
+    "13": {
+      "setup": "r U'2 R' U R U' R' U M",
+      "algorithm": "y' U R' U R U' R' U' R"
+    },
+    "14": {
+      "setup": "R U' R' U' R U R' U",
+      "algorithm": "U' R U' R' U R U R'"
+    },
+    "15": {
+      "setup": "R U R' U' R U R' U'2 R U' R'",
+      "algorithm": "M U r U' r' U' M'"
+    },
+    "16": {
+      "setup": "F' U F U'2 R U R'",
+      "algorithm": "R U' R' U2 F' U' F"
+    },
+    "17": {
+      "setup": "R U' R' U R U'2 R'",
+      "algorithm": "R U2 R' U' R U R'"
+    },
+    "18": {
+      "setup": "R U R' U' R U R' F R' F' R",
+      "algorithm": "y' R' U2 R U R' U' R"
+    },
+    "19": {
+      "setup": "R U R' U' R U'2 R' U'",
+      "algorithm": "U R U2 R' U R U' R'"
+    },
+    "20": {
+      "setup": "R U R' F R' F' R'2 U R' U",
+      "algorithm": "y' U' R' U2 R U' R' U R"
+    },
+    "21": {
+      "setup": "R U' R' U'2 R U R'",
+      "algorithm": "U2 R U R' U R U' R'"
+    },
+    "22": {
+      "setup": "F' L' U'2 L F",
+      "algorithm": "r U' r' U2 r U r'"
+    },
+    "23": {
+      "setup": "R U' R' U R U' R' U'2 R U' R'",
+      "algorithm": "U R U' R' U' R U' R' U R U' R'"
+    },
+    "24": {
+      "setup": "R U R' F R U R' U' F'",
+      "algorithm": "F U R U' R' F' R U' R'"
+    },
+    "25": {
+      "setup": "F' R U R' U' R' F R",
+      "algorithm": "U' R' F R F' R U R'"
+    },
+    "26": {
+      "setup": "F' U' F U R U R' U'",
+      "algorithm": "U R U' R' F R' F' R"
+    },
+    "27": {
+      "setup": "R U R' U' R U R'",
+      "algorithm": "R U' R' U R U' R'"
+    },
+    "28": {
+      "setup": "R' F R F' U R U' R'",
+      "algorithm": "R U R' U' F R' F' R"
+    },
+    "29": {
+      "setup": "F R' F' R F R' F' R",
+      "algorithm": "R' F R F' U R U' R'"
+    },
+    "30": {
+      "setup": "R U' R' U R U' R'",
+      "algorithm": "R U R' U' R U R'"
+    },
+    "31": {
+      "setup": "R U R' F R' F' R U",
+      "algorithm": "U' R' F R F' R U' R'"
+    },
+    "32": {
+      "setup": "R U' R' U R U' R' U R U' R'",
+      "algorithm": "U R U' R' U R U' R' U R U' R'"
+    },
+    "33": {
+      "setup": "R U R' U'2 R U R' U",
+      "algorithm": "U' R U' R' U2 R U' R'"
+    },
+    "34": {
+      "setup": "R U' R' U'2 R U' R' U'",
+      "algorithm": "U R U R' U2 R U R'"
+    },
+    "35": {
+      "setup": "F' U F U' R U' R' U",
+      "algorithm": "U' R U R' U F' U' F"
+    },
+    "36": {
+      "setup": "R U' R' U'2 F R' F' R U'2",
+      "algorithm": "U F' U' F U' R U R'"
+    },
+    "37": {
+      "setup": "R U' R U'2 F R'2 F' U'2 R'2",
+      "algorithm": "R2 U2 F R2 F' U2 R' U R'"
+    },
+    "38": {
+      "setup": "R U' R' U R U'2 R' U R U' R'",
+      "algorithm": "R U' R' U' R U R' U2 R U' R'"
+    },
+    "39": {
+      "setup": "R U' R' U' R U R' U'2 R U' R'",
+      "algorithm": "R U' R' U R U2 R' U R U' R'"
+    },
+    "40": {
+      "setup": "R U R' F U R U' R' F' R U R'",
+      "algorithm": "r U' r' U2 r U r' R U R'"
+    },
+    "41": {
+      "setup": "R F U R U' R' F' U' R'",
+      "algorithm": "R U' R' r U' r' U2 r U r'"
+    }
+  }
+}

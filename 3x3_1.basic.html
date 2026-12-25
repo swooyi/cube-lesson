@@ -12,13 +12,22 @@
   <nav id="controls" aria-label="슬라이드 이동">
     <a class="home-link" href="index.html">홈</a>
     <a id="contents-link" href="#contents">초급목차</a>
+    <div class="basic-modes" role="group" aria-label="보기 모드">
+      <button type="button" data-mode="lesson" aria-pressed="true">강의 모드</button>
+      <button type="button" data-mode="reference" aria-pressed="false">자료 모드</button>
+    </div>
     <button id="previous" type="button" aria-label="이전 슬라이드">←</button>
     <select id="page-picker" aria-label="페이지 선택"></select>
     <span id="counter"></span>
     <button id="next" type="button" aria-label="다음 슬라이드">→</button>
-    <label class="header-symbols"><input id="face-symbols" type="checkbox"> 회전면 기호 표시</label>
-    <button id="shortcuts" type="button">단축키</button>
-    <button id="print-settings" type="button">PDF / 인쇄</button>
+    <div class="lesson-panel" role="group" aria-label="교재 도구">
+      <div class="panel-actions">
+        <button id="shortcuts" type="button">단축키</button>
+        <button id="print-settings" type="button" aria-label="PDF / 인쇄">PDF</button>
+      </div>
+      <label>회전면 기호 표시<input id="face-symbols" type="checkbox" role="switch"></label>
+      <label>회전기호 그림<input type="checkbox" role="switch" data-hide="hide-turns" checked></label>
+    </div>
     <button id="fullscreen" type="button">전체 화면</button>
   </nav>
   <main>

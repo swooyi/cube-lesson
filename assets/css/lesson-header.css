@@ -4,7 +4,7 @@ body{padding-top:calc(var(--toolbar-height,62px) + 20px)}
 #controls a,#controls button,#controls select{font:inherit;color:#203049;background:#fff;border:1px solid #bdcdd9;border-radius:7px;padding:8px 12px;text-decoration:none}
 #controls a:hover,#controls button:hover:not(:disabled){background:#edf5fa}
 #controls :focus-visible{outline:3px solid #4e8eb7;outline-offset:2px}
-.header-symbols{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px}
+
 .paper{padding-top:10mm}
 .paper>.page-content{padding-top:14px}
 .paper>header{border-bottom:1px solid #dfe8ef}
@@ -12,3 +12,21 @@ body{padding-top:calc(var(--toolbar-height,62px) + 20px)}
 .paper>header h1{font-size:32px;line-height:1.22;letter-spacing:-.6px;margin:12px 0;word-break:keep-all}
 @media(max-width:700px){#controls{gap:6px;font-size:13px}#controls a,#controls button{padding:6px 10px}}
 @media print{body{padding-top:0!important}#controls{display:none!important}}
+
+.lesson-panel,.panel-actions,.lesson-panel label{display:flex;align-items:center;gap:8px}
+.lesson-panel{flex-wrap:wrap;justify-content:center;font-size:14px;gap:14px}
+.lesson-panel label{justify-content:space-between;cursor:pointer;white-space:nowrap}
+.lesson-panel input{appearance:none;margin:0;width:36px;height:21px;padding:3px;background:#8394a3;border-radius:12px;cursor:pointer}
+.lesson-panel input::before{content:"";display:block;width:15px;height:15px;border-radius:50%;background:white}
+.lesson-panel input:checked{background:#337397}
+.lesson-panel input:checked::before{transform:translateX(15px)}
+@media screen and (min-width:1050px){
+ main{margin-left:196px}
+ .lesson-panel{position:fixed;left:14px;top:calc(var(--toolbar-height,62px) + 20px);width:180px;padding:14px;flex-direction:column;align-items:stretch;background:white;border:1px solid #dfe8ef;border-radius:12px;box-shadow:0 3px 12px #2030490d}
+ .panel-actions{padding-bottom:12px;border-bottom:1px solid #dfe8ef}
+ #controls .panel-actions button{flex:1;padding:8px 4px}
+}
+.hide-turns .paper :is(.ocll-turn-groups,.ortega-case .ortega-moves,[data-turn],.notation-diagrams svg,.ortega-moves svg),
+.hide-setup .paper .ocll-setup{display:none!important}
+
+.prime-double{display:inline-block;white-space:nowrap;letter-spacing:-.09em;padding-right:.09em}

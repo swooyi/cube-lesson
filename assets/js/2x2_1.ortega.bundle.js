@@ -317,8 +317,15 @@ function netSvg(state) {
 }
 
 function moveLabel(token){return ({Fw:"f",Rw:"r",Lw:"l",Uw:"u",Dw:"d",Bw:"b"})[token.move]||token.move;}
+function notationHtml(text){
+ return text.replace(/[a-zA-Z]′2/g,move=>'<span class="prime-double">'+move+'</span>');
+}
+function moveText(token){
+ return moveLabel(token)+(token.primeDouble?'′2':token.turns===3?'′':token.turns===2?'2':'');
+}
 const viewIdentity=identityState();
 function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,faceSymbols=false,reuse=null,size=3) {
+  if(animation?.token.primeDouble)animation={...animation,fraction:-animation.fraction};
   const svg=cube3d(size===3?viewIdentity:identityState(size),camera,animation,[],reuse,size);
   for(const label of svg.querySelectorAll('[data-face-symbol]'))label.remove();
   svg.setAttribute('viewBox','0 -65 720 560');
@@ -335,16 +342,18 @@ function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,fac
     for(const [face,[normal]] of Object.entries(FRAMES)){
       if(project(normal)[2]<=.08)continue;
       const point=project(normal.map(v=>v*1.5));
-      const label=document.createElementNS('http://www.w3.org/2000/svg','text');
-      for(const [key,value] of Object.entries({x:360+point[0]*93,y:215-point[1]*93,'text-anchor':'middle','dominant-baseline':'central','font-size':29,'font-weight':700,fill:'#203049',stroke:'#fff','stroke-width':3,'paint-order':'stroke','pointer-events':'none','data-face-symbol':face}))label.setAttribute(key,value);
-      label.textContent=face;svg.append(label);
+      const badge=el('g',{'data-face-symbol':face,transform:`translate(${360+point[0]*93} ${215-point[1]*93}) scale(3)`,'pointer-events':'none'});
+      const label=el('text',{'text-anchor':'middle','dominant-baseline':'central','font-family':'sans-serif','font-size':15,'font-weight':700,fill:'#fff'});
+      label.textContent=face;
+      badge.append(el('rect',{x:-13,y:-13,width:26,height:26,rx:6,fill:'#172936',stroke:'#f4fbff','stroke-width':2}),label);
+      svg.append(badge);
     }
   }
   return svg;
 }
 
 
-function drawBackFace(holder, colors, size, animation=null) {
+function drawBackFace(holder, colors, size, animation=null, symbols=false) {
   let figure = holder.querySelector('.back-face-view');
   if (!figure) {
     figure = document.createElement('figure');
@@ -355,7 +364,7 @@ function drawBackFace(holder, colors, size, animation=null) {
     holder.append(figure);
   }
   const existing = figure.querySelector('svg');
-  const svg = coloredCube(colors, {yaw: Math.PI, pitch: 0}, animation, false, existing, size);
+  const svg = coloredCube(colors, {yaw: Math.PI, pitch: 0}, animation, symbols, existing, size);
   svg.setAttribute('viewBox', '155 10 410 410');
   svg.setAttribute('aria-label', '뒤에서 본 B면');
   if (!existing) figure.prepend(svg);
@@ -412,6 +421,7 @@ function highlightStickers(svg,ids,attribute='data-stage-target'){
   const halo=sticker.cloneNode();halo.removeAttribute('data-sticker');halo.removeAttribute(attribute);halo.setAttribute('fill','none');halo.setAttribute('stroke','#fff');halo.setAttribute('stroke-width','12');halo.setAttribute('stroke-linejoin','round');halo.setAttribute('pointer-events','none');svg.append(halo);
   const border=halo.cloneNode();border.setAttribute('stroke','#ff4f8b');border.setAttribute('stroke-width','6');svg.append(border);
  }
+ for(const badge of svg.querySelectorAll('[data-face-symbol]'))svg.append(badge);
 }
 
 
@@ -447,11 +457,11 @@ function noteExampleStates(example){
  const mask=state=>example.step===5?Object.fromEntries(Object.entries(state).map(([id,color])=>[id,id[0]==='U'&&[0,2,6,8].includes(Number(id.slice(1)))?'#424242':color])):state;
  return {start,end,displayStart:mask(start),displayEnd:mask(end)};
 }
-function fillNoteCubes(article,item){
+function fillNoteCubes(article,item,symbols){
  for(const holder of article.querySelectorAll('[data-note-example],[data-note-end]')){
   const example=noteExamples.find(e=>e.id===(holder.dataset.noteExample||holder.dataset.noteEnd));
   const states=noteExampleStates(example);
-  holder.append(lessonCube(holder.dataset.noteEnd?states.displayEnd:states.displayStart,{yaw:-Math.PI/6,pitch:.65}));
+  holder.append(lessonCube(holder.dataset.noteEnd?states.displayEnd:states.displayStart,{yaw:-Math.PI/6,pitch:.65},null,symbols));
  }
 }
 
@@ -539,7 +549,7 @@ for(let i=0;i<advancedCases[7].length;i++){
 }
 function advancedColors(c,index){return c.step===8&&index===c.tokens.length?c.end:applyTokens(c.masked,c.tokens.slice(0,index));}
 function advancedGoal(step,c=null){if(step===8)return {...advancedEnd};return Object.fromEntries(Object.entries(advancedEnd).map(([id,color])=>[id,relevant(step,id,step===4&&c?(c.id.includes('left')?'-1,0,1':'1,0,1'):null)?color:grey]));}
-function formulaStrip(c,offset=0){return `<div class="formula-strip">${c.tokens.map((t,i)=>`<span class="move-card" data-move-index="${i+offset}"><span data-turn="${moveLabel(t)}${t.turns===3?"'":t.turns===2?'2':''}"></span><small>${moveLabel(t)}${t.turns===3?'′':t.turns===2?'2':''}</small></span>`).join('')}</div>`;}
+function formulaStrip(c,offset=0){return `<div class="formula-strip">${c.tokens.map((t,i)=>`<span class="move-card" data-move-index="${i+offset}"><span data-turn="${moveLabel(t)}${t.turns===3?"'":t.turns===2?'2':''}"></span><small>${notationHtml(moveText(t))}</small></span>`).join('')}</div>`;}
 function simulatorFormula(c){
  if(!c.boundaries)return formulaStrip(c);
  const block=(name,start,end)=>`<div class="sim-formula-group" data-group-start="${start}" data-group-end="${end}"><b>${name}</b>${formulaStrip({tokens:c.tokens.slice(start,end)},start)}</div>`;
@@ -625,8 +635,10 @@ const phaseCodes=['CROSS','F2L','OLL','PLL'];
 function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function pageName(item){return `${item.step?'['+item.step+'단계] ':''}${item.title}${item.subtitle?' · '+item.subtitle:''}`;}
 function menuName(item){return `${item.step?'['+item.step+'단계] ':''}${item.menuTitle||item.title}`;}
+const twistCases=[['오른손 트위스트',"R U R' U'"],['오른손 역트위스트',"U R U' R'"],['왼손 트위스트',"L' U' L U"],['왼손 역트위스트',"U' L' U L"]].map(([label,notation])=>({label,tokens:parseNotation(notation),start:applyTokens(solvedState(),parseNotation('x2')),camera:lessonCamera,captions:['네 동작을 한 묶음으로 실행합니다.',...parseNotation(notation).map(t=>t.move+(t.turns===3?'′':'')+' 회전')]}));
 function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,resolvePage,showPhaseHeadings=false}){
- const contentsPages=slides.map((item,index)=>({item,index})).filter(({item,index})=>!item.step||slides.findIndex(s=>s.step===item.step)===index);
+ const getContents=()=>slides.map((item,index)=>({item,index})).filter(({item,index})=>!item.step||slides.findIndex(s=>s.step===item.step)===index);
+ let contentsPages=getContents();
  const stepTitles=contentsPages.map(({item})=>item).filter(s=>s.step);
  const slide=document.getElementById('slide'),picker=document.getElementById('page-picker');
  const contents=document.querySelector('.lesson-contents'),contentsLink=document.getElementById('contents-link');
@@ -636,11 +648,11 @@ function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,re
  let current=readHash(),selectedCase=0,moveIndex=0,frame=0,camera={...lessonCamera},motion=null,playing=false,showSymbols=false;
  function readHash(){
   const hash=location.hash.slice(1),n=Number(hash);
+  if(slides[0].pageNumber&&hash&&Number.isFinite(n))return Math.max(0,slides.findLastIndex(item=>item.pageNumber<=n));
   if(hash&&Number.isFinite(n))return Math.max(0,Math.min(slides.length-1,Math.floor(n)-1));
   return resolvePage?.(hash)??null;
  }
  function caseFor(item){return item.step>=3?advancedCases[item.step][caseSelections.get(item.step)||0]:item.step===1?daisyCases[selectedCase]:crossCase;}
- const twistCases=[['오른손 트위스트',"R U R' U'"],['오른손 역트위스트',"U R U' R'"],['왼손 트위스트',"L' U' L U"],['왼손 역트위스트',"U' L' U L"]].map(([label,notation])=>({label,tokens:parseNotation(notation),start:applyTokens(solvedState(),parseNotation('x2')),camera:lessonCamera,captions:['네 동작을 한 묶음으로 실행합니다.',...parseNotation(notation).map(t=>t.move+(t.turns===3?'′':'')+' 회전')]}));
  let selectedTwist=0,selectedCustomCase=0;
  function activeCase(){if(demoItem?.cases)return demoItem.cases[selectedCustomCase];if(demoItem?.kind==='notation')return twistCases[selectedTwist];return caseFor(demoItem||slides[current]);}
  function isDemo(item){return !!item.step;}
@@ -681,7 +693,7 @@ function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,re
   if(isDemo(item))for(const holder of article.querySelectorAll('[data-cube]')){const goal=holder.dataset.cube==='goal';holder.append(lessonCube(goal?(item.step===1?daisyGoal:crossGoal):caseFor(item).start,goal?{yaw:-Math.PI/6,pitch:item.step===1?.55:-.55}:caseFor(item).camera,null,showSymbols));}
   for(const holder of article.querySelectorAll('[data-daisy-case]')){const c=daisyCases[Number(holder.dataset.daisyCase)];holder.append(lessonCube(c.start,c.camera,null,showSymbols));}
   for(const holder of article.querySelectorAll('[data-cross-state]'))holder.append(lessonCube(applyTokens(crossCase.start,crossCase.tokens.slice(0,Number(holder.dataset.crossState))),holder.hasAttribute('data-below')?{yaw:-Math.PI/6,pitch:-.55}:crossCase.camera,null,showSymbols));
-  fillNoteCubes(article,item);
+  fillNoteCubes(article,item,showSymbols);
   fillAdvanced(article,item,item.step>=3?caseFor(item):null,showSymbols);
   if(item.kind==='notation'){
    for(const holder of article.querySelectorAll('[data-notation],.note-formula')){
@@ -690,7 +702,7 @@ function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,re
    }
    if(!printing)article.querySelectorAll('.note-formula').forEach((card,i)=>{const button=document.createElement('button');button.type='button';button.className='twist-play';button.textContent='▶ 시뮬레이터';button.setAttribute('aria-label',twistCases[i].label+' 시뮬레이터');button.onclick=()=>openSimulator(0,i);card.append(button);if(copyButton)card.append(copyButton(twistCases[i]));});
   }
-  if(item.kind==='intro'){article.querySelectorAll('.note-terms section').forEach((section,i)=>{const colors=Object.fromEntries(cubeGeometry().map(sticker=>[sticker.id,sticker.position.filter(Boolean).length===i+1?solvedState()[sticker.id]:'#424242']));const holder=document.createElement('div');holder.className='term-cube';holder.append(lessonCube(colors));section.prepend(holder);});}
+  if(item.kind==='intro'){article.querySelectorAll('.note-terms section').forEach((section,i)=>{const colors=Object.fromEntries(cubeGeometry().map(sticker=>[sticker.id,sticker.position.filter(Boolean).length===i+1?solvedState()[sticker.id]:'#424242']));const holder=document.createElement('div');holder.className='term-cube';holder.append(lessonCube(colors,lessonCamera,null,showSymbols));section.prepend(holder);});}
   if(!printing){
 
    for(const holder of article.querySelectorAll('[data-daisy-case],[data-cube="start"],[data-advanced-state],[data-cross-state],.study-lesson [data-study-case]')){
@@ -780,7 +792,7 @@ function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,re
   let colors=demoColorCache.get(c);if(!colors){colors=new Map();demoColorCache.set(c,colors);}if(!colors.has(moveIndex))colors.set(moveIndex,c.step?advancedColors(c,moveIndex):applyTokens(c.start,c.tokens.slice(0,moveIndex),c.size));
   const surface=document.getElementById('demo-cube'),existing=surface.firstElementChild;
   const svg=coloredCube(colors.get(moveIndex),camera,animation,showSymbols,existing,c.size);if(!existing)surface.append(svg);
-  if(c.camera?.showBackFace)drawBackFace(surface,colors.get(moveIndex),c.size,animation);
+  if(c.camera?.showBackFace)drawBackFace(surface,colors.get(moveIndex),c.size,animation,showSymbols);
   const uiKey=`${c.label}/${moveIndex}/${!!motion}/${playing}`;if(uiKey===lastDemoUi)return;lastDemoUi=uiKey;
   document.getElementById('case-title').textContent=done?(demoItem.kind==='notation'?'한 묶음 완료!':'완성!'):c.label;
   document.querySelectorAll('#simulator-dialog [data-move-index]').forEach(e=>e.classList.toggle('active',Number(e.dataset.moveIndex)===moveIndex));
@@ -824,12 +836,12 @@ function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,re
  }
  function goToPage(index){
   if(index<0||index>=slides.length||index===current)return;
-  history.replaceState(null,'',`#${index+1}`);navigate(index);
+  history.replaceState(null,'',`#${slides[index].pageNumber??index+1}`);navigate(index);
  }
- function resize(){document.documentElement.style.setProperty('--toolbar-height',document.getElementById('controls').offsetHeight+'px');document.documentElement.style.setProperty('--page-scale',Math.min(1.4,(innerWidth-24)/(210*96/25.4)));}
+ function resize(){document.documentElement.style.setProperty('--toolbar-height',document.getElementById('controls').offsetHeight+'px');document.documentElement.style.setProperty('--page-scale',Math.min(1.4,(document.querySelector('main').clientWidth-24)/(210*96/25.4)));}
  function fullscreen(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
  function contentsHtml(){
-  const link=({item,index})=>`<a href="#${index+1}">${escapeHtml(menuName(item))}</a>`;
+  const link=({item,index})=>`<a href="#${slides[index].pageNumber??index+1}">${escapeHtml(menuName(item))}</a>`;
   const phaseFor=({item})=>item.step?Math.floor((item.step-1)/stepsPerPhase):null;
   if(!showPhaseHeadings)return contentsPages.map(page=>`<li${page.item.step?` class="phase-${phaseFor(page)}"`:''}>${link(page)}</li>`).join('');
   const notes=contentsPages.filter(({item})=>!item.step).map(page=>`<li>${link(page)}</li>`).join('');
@@ -839,10 +851,17 @@ function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,re
   }).join('');
   return `<ol class="contents-card" role="list">${notes}</ol>`+phases;
  }
- document.getElementById('contents-pages').innerHTML=contentsHtml();
- picker.innerHTML='<option value="" hidden disabled>페이지 선택</option>'+slides.map((s,i)=>`<option value="${i}">${escapeHtml(menuName(s)+(s.subtitle?' / '+s.subtitle:''))}</option>`).join('');
+ function updateMenus(){
+  document.getElementById('contents-pages').innerHTML=contentsHtml();
+  picker.innerHTML='<option value="" hidden disabled>페이지 선택</option>'+slides.map((s,i)=>`<option value="${i}">${escapeHtml(menuName(s)+(s.subtitle?' / '+s.subtitle:''))}</option>`).join('');
+ }
+ updateMenus();
  picker.onchange=()=>goToPage(Number(picker.value));
  document.getElementById('previous').onclick=()=>goToPage(current-1);document.getElementById('next').onclick=()=>goToPage(current+1);document.getElementById('fullscreen').onclick=fullscreen;
+ for(const input of document.querySelectorAll('.lesson-panel input[data-hide]')){
+  input.onchange=()=>document.body.classList.toggle(input.dataset.hide,!input.checked);
+  input.onchange();
+ }
  document.getElementById('shortcuts').onclick=()=>document.getElementById('shortcut-dialog').showModal();
  document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>document.getElementById(button.dataset.close).close());
  function printOptions(){
@@ -868,6 +887,15 @@ function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,re
   if(event.key.toLowerCase()==='h'||event.key==='?')document.getElementById('shortcut-dialog').showModal();
  });
  addEventListener('hashchange',()=>navigate(readHash()));addEventListener('resize',resize);render();resize();
+ return function changeSlides(nextSlides){
+  slides=nextSlides;
+  contentsPages=getContents();
+  scrollPositions.clear();
+  printSelection.clear();
+  slides.forEach((_,i)=>printSelection.add(i));
+  current=readHash();
+  updateMenus();render();resize();window.scrollTo(0,0);
+ };
 }
 
 
@@ -994,7 +1022,7 @@ function casePage(page) {
       }
       const targets = step === 1 ? ['R0','F1','U3'].filter(id => c.start[id] === FACE_COLORS.U) : [];
       views.append(cube(c.start, symbols, false, targets, c.camera));
-      if (c.camera.showBackFace) drawBackFace(views, c.start, c.size);
+      if (c.camera.showBackFace) drawBackFace(views, c.start, c.size, null, symbols);
       if (!printing) {
         const button = document.createElement('button');
         button.type = 'button';

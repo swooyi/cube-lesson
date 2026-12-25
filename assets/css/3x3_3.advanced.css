@@ -15,5 +15,24 @@
 .ocll-static-move svg { height: 38px; }
 .ocll-turn-groups { gap: 4px; }
 .ocll-grid.single .ocll-views { grid-row: 2/6; }
+[data-pll-case="Z"] .ocll-setup b { white-space: nowrap; }
+[data-pll-case="Z"] .setup-turns .ocll-static-move,
+[data-pll-case="Z"] .setup-turns svg { width: 24px; }
 
-.z-variant { margin: 0 auto 0 10px; font: 13px Maplestory, sans-serif; padding: 2px 5px; color: #335f7c; border: 1px solid #b9d1e1; border-radius: 4px; background: white; }
+.pll-variant { margin: 0 auto 0 10px; font: 13px Maplestory, sans-serif; padding: 2px 5px; color: #335f7c; border: 1px solid #b9d1e1; border-radius: 4px; background: white; }
+
+.oll-hint { margin: 10px 0; padding: 9px 12px; background: #fff9e6; border-radius: 7px; word-break: keep-all; }
+.oll-hint b { margin-right: 8px; color: #765512; }
+.oll-lesson .ocll-grid + .ocll-grid { margin-top: 12px; }
+.oll-lesson .ocll-views figure > div { height: 96px; }
+.oll-lesson .ocll-turn-group { max-width: 100%; }
+.oll-lesson .ocll-turns { flex-wrap: wrap; }
+
+.oll-map { display: block; width: 100%; font-size: 11px; font-weight: 700; text-anchor: middle; fill: #273d55; }
+.oll-map a:is(:hover,:focus-visible) rect { stroke: #326699; stroke-width: 2; }
+
+.f2l-lesson .ocll-grid + .ocll-grid { margin-top: 12px; }
+.f2l-lesson .ocll-views { grid-template-columns: 1fr; }
+.f2l-lesson .ocll-views figure > div { height: 124px; }
+.f2l-lesson .ocll-turn-group { max-width: 100%; }
+.f2l-lesson .ocll-turns { flex-wrap: wrap; }

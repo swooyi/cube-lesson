@@ -10,7 +10,7 @@
 .ortega-goal p { margin: 2px 0; }
 .ortega-terms section { padding: 20px 0; border-bottom: 1px solid #dfe8ef; }
 .ortega-terms figure { flex: 0 0 160px; }
-.ortega-slide [data-face-symbol] { font-size: 47px; }
+
 .ortega-terms h2 { margin-top: 0; }
 .ortega-grid { display: grid; gap: 8px; }
 .ortega-case {
@@ -48,3 +48,5 @@
 #simulator-dialog .move-card { width: 88px; }
 #simulator-dialog .move-card > span { width: 84px; height: 84px; }
 
+
+body:not(.hide-turns) .ortega-case .ortega-alg{display:none}

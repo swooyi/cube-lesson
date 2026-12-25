@@ -33,10 +33,10 @@ export function noteExampleStates(example){
  const mask=state=>example.step===5?Object.fromEntries(Object.entries(state).map(([id,color])=>[id,id[0]==='U'&&[0,2,6,8].includes(Number(id.slice(1)))?'#424242':color])):state;
  return {start,end,displayStart:mask(start),displayEnd:mask(end)};
 }
-export function fillNoteCubes(article,item){
+export function fillNoteCubes(article,item,symbols){
  for(const holder of article.querySelectorAll('[data-note-example],[data-note-end]')){
   const example=noteExamples.find(e=>e.id===(holder.dataset.noteExample||holder.dataset.noteEnd));
   const states=noteExampleStates(example);
-  holder.append(lessonCube(holder.dataset.noteEnd?states.displayEnd:states.displayStart,{yaw:-Math.PI/6,pitch:.65}));
+  holder.append(lessonCube(holder.dataset.noteEnd?states.displayEnd:states.displayStart,{yaw:-Math.PI/6,pitch:.65},null,symbols));
  }
 }

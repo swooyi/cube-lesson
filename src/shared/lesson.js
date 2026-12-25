@@ -17,8 +17,10 @@ const phaseCodes=['CROSS','F2L','OLL','PLL'];
 function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function pageName(item){return `${item.step?'['+item.step+'단계] ':''}${item.title}${item.subtitle?' · '+item.subtitle:''}`;}
 function menuName(item){return `${item.step?'['+item.step+'단계] ':''}${item.menuTitle||item.title}`;}
+export const twistCases=[['오른손 트위스트',"R U R' U'"],['오른손 역트위스트',"U R U' R'"],['왼손 트위스트',"L' U' L U"],['왼손 역트위스트',"U' L' U L"]].map(([label,notation])=>({label,tokens:parseNotation(notation),start:applyTokens(solvedState(),parseNotation('x2')),camera:lessonCamera,captions:['네 동작을 한 묶음으로 실행합니다.',...parseNotation(notation).map(t=>t.move+(t.turns===3?'′':'')+' 회전')]}));
 export function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPlayer,resolvePage,showPhaseHeadings=false}){
- const contentsPages=slides.map((item,index)=>({item,index})).filter(({item,index})=>!item.step||slides.findIndex(s=>s.step===item.step)===index);
+ const getContents=()=>slides.map((item,index)=>({item,index})).filter(({item,index})=>!item.step||slides.findIndex(s=>s.step===item.step)===index);
+ let contentsPages=getContents();
  const stepTitles=contentsPages.map(({item})=>item).filter(s=>s.step);
  const slide=document.getElementById('slide'),picker=document.getElementById('page-picker');
  const contents=document.querySelector('.lesson-contents'),contentsLink=document.getElementById('contents-link');
@@ -28,11 +30,11 @@ export function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPl
  let current=readHash(),selectedCase=0,moveIndex=0,frame=0,camera={...lessonCamera},motion=null,playing=false,showSymbols=false;
  function readHash(){
   const hash=location.hash.slice(1),n=Number(hash);
+  if(slides[0].pageNumber&&hash&&Number.isFinite(n))return Math.max(0,slides.findLastIndex(item=>item.pageNumber<=n));
   if(hash&&Number.isFinite(n))return Math.max(0,Math.min(slides.length-1,Math.floor(n)-1));
   return resolvePage?.(hash)??null;
  }
  function caseFor(item){return item.step>=3?advancedCases[item.step][caseSelections.get(item.step)||0]:item.step===1?daisyCases[selectedCase]:crossCase;}
- const twistCases=[['오른손 트위스트',"R U R' U'"],['오른손 역트위스트',"U R U' R'"],['왼손 트위스트',"L' U' L U"],['왼손 역트위스트',"U' L' U L"]].map(([label,notation])=>({label,tokens:parseNotation(notation),start:applyTokens(solvedState(),parseNotation('x2')),camera:lessonCamera,captions:['네 동작을 한 묶음으로 실행합니다.',...parseNotation(notation).map(t=>t.move+(t.turns===3?'′':'')+' 회전')]}));
  let selectedTwist=0,selectedCustomCase=0;
  function activeCase(){if(demoItem?.cases)return demoItem.cases[selectedCustomCase];if(demoItem?.kind==='notation')return twistCases[selectedTwist];return caseFor(demoItem||slides[current]);}
  function isDemo(item){return !!item.step;}
@@ -73,7 +75,7 @@ export function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPl
   if(isDemo(item))for(const holder of article.querySelectorAll('[data-cube]')){const goal=holder.dataset.cube==='goal';holder.append(lessonCube(goal?(item.step===1?daisyGoal:crossGoal):caseFor(item).start,goal?{yaw:-Math.PI/6,pitch:item.step===1?.55:-.55}:caseFor(item).camera,null,showSymbols));}
   for(const holder of article.querySelectorAll('[data-daisy-case]')){const c=daisyCases[Number(holder.dataset.daisyCase)];holder.append(lessonCube(c.start,c.camera,null,showSymbols));}
   for(const holder of article.querySelectorAll('[data-cross-state]'))holder.append(lessonCube(applyTokens(crossCase.start,crossCase.tokens.slice(0,Number(holder.dataset.crossState))),holder.hasAttribute('data-below')?{yaw:-Math.PI/6,pitch:-.55}:crossCase.camera,null,showSymbols));
-  fillNoteCubes(article,item);
+  fillNoteCubes(article,item,showSymbols);
   fillAdvanced(article,item,item.step>=3?caseFor(item):null,showSymbols);
   if(item.kind==='notation'){
    for(const holder of article.querySelectorAll('[data-notation],.note-formula')){
@@ -82,7 +84,7 @@ export function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPl
    }
    if(!printing)article.querySelectorAll('.note-formula').forEach((card,i)=>{const button=document.createElement('button');button.type='button';button.className='twist-play';button.textContent='▶ 시뮬레이터';button.setAttribute('aria-label',twistCases[i].label+' 시뮬레이터');button.onclick=()=>openSimulator(0,i);card.append(button);if(copyButton)card.append(copyButton(twistCases[i]));});
   }
-  if(item.kind==='intro'){article.querySelectorAll('.note-terms section').forEach((section,i)=>{const colors=Object.fromEntries(cubeGeometry().map(sticker=>[sticker.id,sticker.position.filter(Boolean).length===i+1?solvedState()[sticker.id]:'#424242']));const holder=document.createElement('div');holder.className='term-cube';holder.append(lessonCube(colors));section.prepend(holder);});}
+  if(item.kind==='intro'){article.querySelectorAll('.note-terms section').forEach((section,i)=>{const colors=Object.fromEntries(cubeGeometry().map(sticker=>[sticker.id,sticker.position.filter(Boolean).length===i+1?solvedState()[sticker.id]:'#424242']));const holder=document.createElement('div');holder.className='term-cube';holder.append(lessonCube(colors,lessonCamera,null,showSymbols));section.prepend(holder);});}
   if(!printing){
 
    for(const holder of article.querySelectorAll('[data-daisy-case],[data-cube="start"],[data-advanced-state],[data-cross-state],.study-lesson [data-study-case]')){
@@ -172,7 +174,7 @@ export function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPl
   let colors=demoColorCache.get(c);if(!colors){colors=new Map();demoColorCache.set(c,colors);}if(!colors.has(moveIndex))colors.set(moveIndex,c.step?advancedColors(c,moveIndex):applyTokens(c.start,c.tokens.slice(0,moveIndex),c.size));
   const surface=document.getElementById('demo-cube'),existing=surface.firstElementChild;
   const svg=coloredCube(colors.get(moveIndex),camera,animation,showSymbols,existing,c.size);if(!existing)surface.append(svg);
-  if(c.camera?.showBackFace)drawBackFace(surface,colors.get(moveIndex),c.size,animation);
+  if(c.camera?.showBackFace)drawBackFace(surface,colors.get(moveIndex),c.size,animation,showSymbols);
   const uiKey=`${c.label}/${moveIndex}/${!!motion}/${playing}`;if(uiKey===lastDemoUi)return;lastDemoUi=uiKey;
   document.getElementById('case-title').textContent=done?(demoItem.kind==='notation'?'한 묶음 완료!':'완성!'):c.label;
   document.querySelectorAll('#simulator-dialog [data-move-index]').forEach(e=>e.classList.toggle('active',Number(e.dataset.moveIndex)===moveIndex));
@@ -216,12 +218,12 @@ export function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPl
  }
  function goToPage(index){
   if(index<0||index>=slides.length||index===current)return;
-  history.replaceState(null,'',`#${index+1}`);navigate(index);
+  history.replaceState(null,'',`#${slides[index].pageNumber??index+1}`);navigate(index);
  }
- function resize(){document.documentElement.style.setProperty('--toolbar-height',document.getElementById('controls').offsetHeight+'px');document.documentElement.style.setProperty('--page-scale',Math.min(1.4,(innerWidth-24)/(210*96/25.4)));}
+ function resize(){document.documentElement.style.setProperty('--toolbar-height',document.getElementById('controls').offsetHeight+'px');document.documentElement.style.setProperty('--page-scale',Math.min(1.4,(document.querySelector('main').clientWidth-24)/(210*96/25.4)));}
  function fullscreen(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
  function contentsHtml(){
-  const link=({item,index})=>`<a href="#${index+1}">${escapeHtml(menuName(item))}</a>`;
+  const link=({item,index})=>`<a href="#${slides[index].pageNumber??index+1}">${escapeHtml(menuName(item))}</a>`;
   const phaseFor=({item})=>item.step?Math.floor((item.step-1)/stepsPerPhase):null;
   if(!showPhaseHeadings)return contentsPages.map(page=>`<li${page.item.step?` class="phase-${phaseFor(page)}"`:''}>${link(page)}</li>`).join('');
   const notes=contentsPages.filter(({item})=>!item.step).map(page=>`<li>${link(page)}</li>`).join('');
@@ -231,10 +233,17 @@ export function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPl
   }).join('');
   return `<ol class="contents-card" role="list">${notes}</ol>`+phases;
  }
- document.getElementById('contents-pages').innerHTML=contentsHtml();
- picker.innerHTML='<option value="" hidden disabled>페이지 선택</option>'+slides.map((s,i)=>`<option value="${i}">${escapeHtml(menuName(s)+(s.subtitle?' / '+s.subtitle:''))}</option>`).join('');
+ function updateMenus(){
+  document.getElementById('contents-pages').innerHTML=contentsHtml();
+  picker.innerHTML='<option value="" hidden disabled>페이지 선택</option>'+slides.map((s,i)=>`<option value="${i}">${escapeHtml(menuName(s)+(s.subtitle?' / '+s.subtitle:''))}</option>`).join('');
+ }
+ updateMenus();
  picker.onchange=()=>goToPage(Number(picker.value));
  document.getElementById('previous').onclick=()=>goToPage(current-1);document.getElementById('next').onclick=()=>goToPage(current+1);document.getElementById('fullscreen').onclick=fullscreen;
+ for(const input of document.querySelectorAll('.lesson-panel input[data-hide]')){
+  input.onchange=()=>document.body.classList.toggle(input.dataset.hide,!input.checked);
+  input.onchange();
+ }
  document.getElementById('shortcuts').onclick=()=>document.getElementById('shortcut-dialog').showModal();
  document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>document.getElementById(button.dataset.close).close());
  function printOptions(){
@@ -260,4 +269,13 @@ export function setupLesson({slides,title,label,copyButton,addCopyGroups,extraPl
   if(event.key.toLowerCase()==='h'||event.key==='?')document.getElementById('shortcut-dialog').showModal();
  });
  addEventListener('hashchange',()=>navigate(readHash()));addEventListener('resize',resize);render();resize();
+ return function changeSlides(nextSlides){
+  slides=nextSlides;
+  contentsPages=getContents();
+  scrollPositions.clear();
+  printSelection.clear();
+  slides.forEach((_,i)=>printSelection.add(i));
+  current=readHash();
+  updateMenus();render();resize();window.scrollTo(0,0);
+ };
 }

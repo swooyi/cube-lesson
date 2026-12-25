@@ -51,8 +51,15 @@ export function netSvg(state) {
 }
 
 export function moveLabel(token){return ({Fw:"f",Rw:"r",Lw:"l",Uw:"u",Dw:"d",Bw:"b"})[token.move]||token.move;}
+export function notationHtml(text){
+ return text.replace(/[a-zA-Z]′2/g,move=>'<span class="prime-double">'+move+'</span>');
+}
+export function moveText(token){
+ return moveLabel(token)+(token.primeDouble?'′2':token.turns===3?'′':token.turns===2?'2':'');
+}
 const viewIdentity=identityState();
 export function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=null,faceSymbols=false,reuse=null,size=3) {
+  if(animation?.token.primeDouble)animation={...animation,fraction:-animation.fraction};
   const svg=cube3d(size===3?viewIdentity:identityState(size),camera,animation,[],reuse,size);
   for(const label of svg.querySelectorAll('[data-face-symbol]'))label.remove();
   svg.setAttribute('viewBox','0 -65 720 560');
@@ -69,16 +76,18 @@ export function coloredCube(colors,camera={yaw:-Math.PI/6,pitch:.52},animation=n
     for(const [face,[normal]] of Object.entries(FRAMES)){
       if(project(normal)[2]<=.08)continue;
       const point=project(normal.map(v=>v*1.5));
-      const label=document.createElementNS('http://www.w3.org/2000/svg','text');
-      for(const [key,value] of Object.entries({x:360+point[0]*93,y:215-point[1]*93,'text-anchor':'middle','dominant-baseline':'central','font-size':29,'font-weight':700,fill:'#203049',stroke:'#fff','stroke-width':3,'paint-order':'stroke','pointer-events':'none','data-face-symbol':face}))label.setAttribute(key,value);
-      label.textContent=face;svg.append(label);
+      const badge=el('g',{'data-face-symbol':face,transform:`translate(${360+point[0]*93} ${215-point[1]*93}) scale(3)`,'pointer-events':'none'});
+      const label=el('text',{'text-anchor':'middle','dominant-baseline':'central','font-family':'sans-serif','font-size':15,'font-weight':700,fill:'#fff'});
+      label.textContent=face;
+      badge.append(el('rect',{x:-13,y:-13,width:26,height:26,rx:6,fill:'#172936',stroke:'#f4fbff','stroke-width':2}),label);
+      svg.append(badge);
     }
   }
   return svg;
 }
 
 
-export function drawBackFace(holder, colors, size, animation=null) {
+export function drawBackFace(holder, colors, size, animation=null, symbols=false) {
   let figure = holder.querySelector('.back-face-view');
   if (!figure) {
     figure = document.createElement('figure');
@@ -89,7 +98,7 @@ export function drawBackFace(holder, colors, size, animation=null) {
     holder.append(figure);
   }
   const existing = figure.querySelector('svg');
-  const svg = coloredCube(colors, {yaw: Math.PI, pitch: 0}, animation, false, existing, size);
+  const svg = coloredCube(colors, {yaw: Math.PI, pitch: 0}, animation, symbols, existing, size);
   svg.setAttribute('viewBox', '155 10 410 410');
   svg.setAttribute('aria-label', '뒤에서 본 B면');
   if (!existing) figure.prepend(svg);

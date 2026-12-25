@@ -44,4 +44,5 @@ export function highlightStickers(svg,ids,attribute='data-stage-target'){
   const halo=sticker.cloneNode();halo.removeAttribute('data-sticker');halo.removeAttribute(attribute);halo.setAttribute('fill','none');halo.setAttribute('stroke','#fff');halo.setAttribute('stroke-width','12');halo.setAttribute('stroke-linejoin','round');halo.setAttribute('pointer-events','none');svg.append(halo);
   const border=halo.cloneNode();border.setAttribute('stroke','#ff4f8b');border.setAttribute('stroke-width','6');svg.append(border);
  }
+ for(const badge of svg.querySelectorAll('[data-face-symbol]'))svg.append(badge);
 }

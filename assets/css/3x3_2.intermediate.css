@@ -1,12 +1,12 @@
 .contents-phase{margin-top:18px}
 .contents-phase h2{margin:0 0 8px;padding-inline-start:5px;color:var(--phase-ink);font-size:14px}
 .ocll-slide .page-content{font-size:16px;line-height:1.5;word-break:keep-all}
-.ocll-lesson{font-size:15px;line-height:1.5}.ocll-goal{padding:8px 12px;background:#f4f8fb;border:1px solid #dfe8ef;border-radius:7px}.ocll-goal b{font-size:17px}.ocll-goal p{margin:4px 0 0}.ocll-group h2{font-size:19px;margin:12px 0 6px}.ocll-pair-note{font-size:13px;margin:0 0 5px}.ocll-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ocll-card{min-width:0;border:1px solid #dfe8ef;border-radius:7px;padding:8px 10px}.ocll-card h3{font-size:19px;margin:0 0 3px}.ocll-views{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ocll-views figure{position:relative;margin:0;min-width:0;text-align:center}.ocll-views figure>div{height:108px}.ocll-views svg{height:100%;width:100%}.ocll-views figcaption{font-size:11px;color:#526174;margin-top:2px}.ocll-recognition{font-size:13px;min-height:39px;margin:7px 0 4px}.ocll-alg{font-size:16px;line-height:1.6;word-break:normal;overflow-wrap:anywhere;background:#edf4f8;border-radius:5px;padding:5px 7px;margin:0}.open-ocll{position:absolute;right:3px;bottom:20px;width:29px;height:29px;padding:0;border:1px solid #b9d1e1;background:#ffffffed;color:#335f7c;border-radius:50%;font:inherit;cursor:pointer}.ocll-grid.single{grid-template-columns:1fr}.ocll-grid.single .ocll-card{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.ocll-grid.single h3{grid-column:1/-1}.ocll-grid.single .ocll-views{grid-row:2/4}.ocll-grid.single .ocll-recognition{min-height:0;margin:3px 0}.ocll-complete{font-size:14px;border-top:1px solid #dfe8ef;padding-top:10px;margin-top:12px}
+.ocll-lesson{font-size:15px;line-height:1.5}.ocll-goal{padding:8px 12px;background:#f4f8fb;border:1px solid #dfe8ef;border-radius:7px}.ocll-goal b{font-size:17px}.ocll-goal p{margin:4px 0 0}.ocll-group h2{font-size:19px;margin:12px 0 6px}.ocll-pair-note{font-size:13px;margin:0 0 5px}.ocll-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ocll-card{min-width:0;border:1px solid #dfe8ef;border-radius:7px;padding:8px 10px}.ocll-card h3{font-size:19px;margin:0 0 3px}.ocll-views{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ocll-views figure{position:relative;margin:0;min-width:0;text-align:center}.ocll-views figure>div{height:108px}.ocll-views svg{height:100%;width:100%}.ocll-goal figcaption,.ocll-views figcaption{font-size:11px;color:#526174;margin-top:2px}.ocll-recognition{font-size:13px;min-height:39px;margin:7px 0 4px}.ocll-alg{font-size:16px;line-height:1.6;word-break:normal;overflow-wrap:anywhere;background:#edf4f8;border-radius:5px;padding:5px 7px;margin:0}.open-ocll{position:absolute;right:3px;bottom:20px;width:29px;height:29px;padding:0;border:1px solid #b9d1e1;background:#ffffffed;color:#335f7c;border-radius:50%;font:inherit;cursor:pointer}.ocll-grid.single{grid-template-columns:1fr}.ocll-grid.single .ocll-card{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.ocll-grid.single h3{grid-column:1/-1}.ocll-grid.single .ocll-views{grid-row:2/4}.ocll-grid.single .ocll-recognition{min-height:0;margin:3px 0}.ocll-complete{font-size:14px;border-top:1px solid #dfe8ef;padding-top:10px;margin-top:12px}
 #ocll-simulator{width:min(760px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 36px);padding:20px 24px}#ocll-simulator[open]{display:flex;flex-direction:column;height:min(900px,calc(100dvh - 36px))}.ocll-sim-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #dfe8ef;padding-bottom:10px;margin-bottom:12px}.ocll-sim-heading h2{font-size:22px;margin:0}.ocll-case-select{display:flex;gap:12px;align-items:center;font-size:14px;margin-bottom:8px}.ocll-case-picker{font:inherit;flex:1;min-width:0;padding:5px}.ocll-sim-cube{flex:1;min-height:70px;background:#f7fafc;border-radius:12px;touch-action:none;cursor:grab}.ocll-sim-cube svg{height:100%;width:100%;display:block}.ocll-sim-controls,.ocll-view-controls{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.ocll-sim-controls button{width:43px;height:40px;padding:5px;color:#335f7c;background:#f6f9fc}.ocll-view-controls{font-size:13px}.ocll-view-controls label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ocll-speed{width:190px}.ocll-move-caption{font-size:16px;min-height:24px;margin:8px 0}.ocll-sim-formula{flex:0 0 200px;min-height:80px;overflow:auto;display:flex;align-content:flex-start;gap:5px;flex-wrap:wrap;padding:4px;background:#f7fafc;border-radius:7px}.ocll-move-card{width:65px;display:flex;flex-direction:column;align-items:center;border:2px solid transparent;border-radius:5px}.ocll-move-card svg{width:61px;height:61px}.ocll-move-card small{font-size:14px}.ocll-move-card.active{border-color:#4788af;background:#e3f1fb}#ocll-simulator>*:not(.ocll-sim-cube):not(.ocll-sim-formula){flex-shrink:0}
 @media(max-width:700px){#ocll-simulator{padding:14px}.ocll-sim-heading h2{font-size:18px}.ocll-speed{width:140px}.ocll-sim-formula{flex-basis:180px}}
 @media print{.open-ocll{display:none!important}}
 .ocll-formula-resizer{flex:0 0 28px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:ns-resize;touch-action:none;user-select:none;border-top:1px solid #dfe8ef;color:#526174}.ocll-formula-resizer>span{width:36px;height:4px;border-radius:2px;background:#8db3ca}.ocll-formula-resizer small{font-size:11px}
-.ocll-goal{display:flex;align-items:center;gap:12px}.ocll-goal figure{flex:0 0 95px;margin:0;text-align:center}.ocll-goal [data-ocll-goal]{height:60px}.ocll-goal svg{width:100%;height:100%}.ocll-goal figcaption{font-size:10px;color:#526174}.ocll-formula-resizer:focus-visible{outline:3px solid #4e8eb7;outline-offset:2px}
+.ocll-goal{display:flex;align-items:center;gap:12px}.ocll-goal figure{flex:0 0 104px;margin:0;text-align:center}.ocll-goal [data-ocll-goal]{height:80px}.ocll-goal svg{width:100%;height:100%}.ocll-formula-resizer:focus-visible{outline:3px solid #4e8eb7;outline-offset:2px}
 
 .ocll-setup{font-size:13px;line-height:1.5;color:#6b437b;background:#f6f0f8;border-radius:5px;padding:5px 7px;margin:5px 0 0;word-break:normal;overflow-wrap:anywhere}.ocll-setup b{margin-right:6px}.ocll-grid.single .ocll-views{grid-row:2/5}
 
@@ -16,7 +16,12 @@
 
 .ocll-alg-repeat{display:inline-flex;align-items:center;gap:6px}.ocll-repeat-note{font-size:12px;color:#526174;margin:5px 0 0}
 
-[data-ocll-cube] [data-face-symbol]{font-size:58px}
+.ocll-setup .setup-turns{display:flex;flex-wrap:wrap;gap:1px}
+.ocll-setup .ocll-static-move,.ocll-setup .ocll-static-move svg{width:26px}
+.ocll-setup .ocll-static-move svg{height:27px}
+.ocll-setup .ocll-static-move small{font-size:11px}
+body:not(.hide-turns) .ocll-setup{display:flex;align-items:center}
+body:not(.hide-turns) .ocll-card :is(.ocll-alg,.setup-text),.hide-turns .setup-turns{display:none}
 
 .ocll-turn-groups{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.ocll-turn-group{display:flex;align-items:center;gap:4px}.ocll-turns{display:flex}.ocll-static-move{display:flex;flex-direction:column;align-items:center;width:36px}.ocll-static-move svg{width:36px;height:44px}.ocll-static-move small{font-size:12px;line-height:1.2}.ocll-turn-repeat{font-size:14px;white-space:nowrap}.ocll-grid.single .ocll-turn-groups{grid-column:2}
 
@@ -38,7 +43,8 @@
 .corner-lesson .ocll-card{margin-top:14px;padding:10px 14px}
 .corner-lesson .ocll-views{max-width:390px;margin:auto}
 .corner-lesson .ocll-views figure>div{height:104px}
-.corner-lesson .ocll-goal [data-ocll-goal]{height:84px}
+.corner-lesson .ocll-goal figure{flex-basis:134px}
+.corner-lesson .ocll-goal [data-ocll-goal]{height:104px}
 .corner-lesson .ocll-recognition{font-size:15px}
 .corner-lesson .ocll-alg-group{font-size:16px}
 .corner-lesson .ocll-static-move,.corner-lesson .ocll-static-move svg{width:33px}
@@ -51,3 +57,10 @@
 .simulator-image>.copy-alg{position:absolute;top:2px;right:2px}
 .corner-recovery .copy-alg{margin-left:12px}
 @media print{.copy-alg{display:none}}
+
+.epll-lesson select{margin:0 auto 0 10px;font:13px Maplestory,sans-serif;padding:2px 5px;color:#335f7c;border:1px solid #b9d1e1;border-radius:4px;background:white}
+.epll-lesson .ocll-recognition{min-height:0}
+.epll-lesson .ocll-turns .ocll-static-move,.epll-lesson .ocll-turns svg{width:32px}
+.epll-lesson .ocll-turns svg{height:33px}
+.epll-lesson .setup-turns .ocll-static-move,.epll-lesson .setup-turns svg{width:22px}
+.epll-lesson .ocll-group h2{margin:6px 0 3px}

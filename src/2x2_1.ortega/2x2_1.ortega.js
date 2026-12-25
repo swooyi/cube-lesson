@@ -86,7 +86,7 @@ function casePage(page) {
       }
       const targets = step === 1 ? ['R0','F1','U3'].filter(id => c.start[id] === FACE_COLORS.U) : [];
       views.append(cube(c.start, symbols, false, targets, c.camera));
-      if (c.camera.showBackFace) drawBackFace(views, c.start, c.size);
+      if (c.camera.showBackFace) drawBackFace(views, c.start, c.size, null, symbols);
       if (!printing) {
         const button = document.createElement('button');
         button.type = 'button';

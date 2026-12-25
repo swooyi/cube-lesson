@@ -100,8 +100,8 @@
     {
       "sourceId": "22",
       "name": "Pi",
-      "algorithm": "R U2 / (R'2 U') (R2 U') (R'2 U') / U' R",
-      "setup": "R' U U R2 U R2 U R2 U2 R'",
+      "algorithm": "(R U2) (R2 U') (R'2 U') (R'2 U'2 R)",
+      "setup": "R' U2 R2 U R2 U R2 U2 R'",
       "image": {
         "size": 3,
         "base": {
@@ -160,7 +160,7 @@
           "B7": "#3971c9",
           "B8": "#3971c9"
         },
-        "notation": "R' U U R2 U R2 U R2 U2 R'",
+        "notation": "R' U2 R2 U R2 U R2 U2 R'",
         "mode": "setup",
         "orientations": {
           "3d": [],

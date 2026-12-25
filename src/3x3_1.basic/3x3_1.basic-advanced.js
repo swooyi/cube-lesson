@@ -1,6 +1,6 @@
 import {solvedState,identityState,applyTokens,parseNotation,invertTokens,cubeGeometry} from '../../vendor/cube/cube-engine.js';
 import {lessonCube,lessonCamera,highlightStickers} from './3x3_1.basic-lessons.js';
-import {renderTurnDiagram,moveLabel} from '../shared/renderer.js';
+import {renderTurnDiagram,moveLabel,moveText,notationHtml} from '../shared/renderer.js';
 const twist="R U R' U'",leftTwist="L' U' L U";
 const rightInsert="U R U' R' y U' L' U L y'";
 const leftInsert="U' L' U L y' U R U' R' y";
@@ -85,7 +85,7 @@ for(let i=0;i<advancedCases[7].length;i++){
 }
 export function advancedColors(c,index){return c.step===8&&index===c.tokens.length?c.end:applyTokens(c.masked,c.tokens.slice(0,index));}
 export function advancedGoal(step,c=null){if(step===8)return {...advancedEnd};return Object.fromEntries(Object.entries(advancedEnd).map(([id,color])=>[id,relevant(step,id,step===4&&c?(c.id.includes('left')?'-1,0,1':'1,0,1'):null)?color:grey]));}
-export function formulaStrip(c,offset=0){return `<div class="formula-strip">${c.tokens.map((t,i)=>`<span class="move-card" data-move-index="${i+offset}"><span data-turn="${moveLabel(t)}${t.turns===3?"'":t.turns===2?'2':''}"></span><small>${moveLabel(t)}${t.turns===3?'′':t.turns===2?'2':''}</small></span>`).join('')}</div>`;}
+export function formulaStrip(c,offset=0){return `<div class="formula-strip">${c.tokens.map((t,i)=>`<span class="move-card" data-move-index="${i+offset}"><span data-turn="${moveLabel(t)}${t.turns===3?"'":t.turns===2?'2':''}"></span><small>${notationHtml(moveText(t))}</small></span>`).join('')}</div>`;}
 export function simulatorFormula(c){
  if(!c.boundaries)return formulaStrip(c);
  const block=(name,start,end)=>`<div class="sim-formula-group" data-group-start="${start}" data-group-end="${end}"><b>${name}</b>${formulaStrip({tokens:c.tokens.slice(start,end)},start)}</div>`;

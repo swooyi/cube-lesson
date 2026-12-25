@@ -1,11 +1,19 @@
 import {parseNotation} from '../../vendor/cube/cube-engine.js';
-import {coloredCube,renderTurnDiagram,moveLabel} from './renderer.js';
+import {coloredCube,renderTurnDiagram,moveText,notationHtml} from './renderer.js';
 
-export const ocllTokens=text=>parseNotation(text.replace(/\(([^()]*)\)x(\d+)/g,(_,moves,n)=>Array(Number(n)).fill(moves).join(' ')).replace(/[()/]/g,' ').replace(/[’′]/g,"'"));
+export const ocllTokens=text=>{
+ const notation=text.replace(/\(([^()]*)\)x(\d+)/g,(_,moves,n)=>Array(Number(n)).fill(moves).join(' ')).replace(/[()/]/g,' ').replace(/[’′]/g,"'");
+ const tokens=parseNotation(notation);
+ if(notation.includes("'2"))notation.trim().split(/\s+/).forEach((move,i)=>{
+  if(move.endsWith("'2"))tokens[i].primeDouble=true;
+ });
+ return tokens;
+};
+const setupMoves=text=>text.replace(/(?<!M)'2/g,'2');
 const algorithmGroups=text=>(text.includes('/')?text.split('/'):(text.match(/\([^)]*\)(?:x\d+)?|[^()]+/g)||[])).filter(group=>group.trim());
 export const algorithmHtml=text=>algorithmGroups(text).map(group=>{
  const repeat=group.match(/\)x(\d+)$/),moves=group.replace(/\)x\d+$/,'').replace(/[()]/g,'').replaceAll("'",'′').trim();
- const html=`<span class="ocll-alg-group">${moves}</span>`;
+ const html=`<span class="ocll-alg-group">${notationHtml(moves)}</span>`;
  return repeat?`<span class="ocll-alg-repeat">${html} <span class="ocll-alg-multiplier">×${repeat[1]}</span></span>`:html;
 }).join(' ');
 export const algorithmDiagrams=text=>algorithmGroups(text).map(group=>{
@@ -13,10 +21,15 @@ export const algorithmDiagrams=text=>algorithmGroups(text).map(group=>{
  return `<div class="ocll-turn-group"><div class="ocll-turns" data-ocll-turns="${moves}"></div>${repeat?`<span class="ocll-turn-repeat">×${repeat[1]}</span>`:''}</div>`;
 }).join('');
 
+export function setupHtml(setup){
+ const moves=setupMoves(setup);
+ return `<p class="ocll-setup"><b>Setup</b> <span class="setup-text">${notationHtml(moves.replaceAll("'",'′'))}</span><span class="setup-turns" data-ocll-turns="${moves}"></span></p>`;
+}
+
 export function fillAlgorithmDiagrams(root){
  for(const holder of root.querySelectorAll('[data-ocll-turns]'))holder.replaceChildren(...ocllTokens(holder.dataset.ocllTurns).map(token=>{
   const card=document.createElement('span');card.className='ocll-static-move';card.append(renderTurnDiagram(token));
-  const label=document.createElement('small');label.textContent=moveLabel(token)+(token.turns===3?'′':token.turns===2?'2':'');card.append(label);return card;
+  const label=document.createElement('small');label.innerHTML=notationHtml(moveText(token));card.append(label);return card;
  }));
 }
 
@@ -36,7 +49,6 @@ async function cardCanvas({c,holder}){
  const card=holder?.classList.contains('ocll-card')?holder:null;
  const state=card?.querySelector('[data-ocll-cube] svg')||holder?.querySelector('svg')||coloredCube(c.start,c.camera);
  const cube=state.cloneNode(true);
- if(card)for(const label of cube.querySelectorAll('[data-face-symbol]'))label.setAttribute('font-size',58);
  const top=c.svg|| (card?pllViews[c.label]:null);
  const [start,view,sheet]=await Promise.all([
   svgImage(new XMLSerializer().serializeToString(cube)),top&&svgImage(top),
@@ -55,7 +67,17 @@ async function cardCanvas({c,holder}){
   ctx.fillStyle=color;
   ctx.font=(bold?'700 ':'400 ')+size+'px Maplestory, sans-serif';
   ctx.textAlign=align;
-  ctx.fillText(value,x,y,382);
+  if(!value.includes('′2'))return ctx.fillText(value,x,y,382);
+  const parts=value.split(/([a-zA-Z]′2)/);
+  const gap=size*.09;
+  if(align==='center')x-=(ctx.measureText(value).width-(parts.length-1)*gap)/2;
+  ctx.textAlign='left';
+  for(const part of parts){
+   if(part.endsWith('′2')){
+    for(const ch of part){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width-gap;}
+    x+=gap;
+   }else{ctx.fillText(part,x,y);x+=ctx.measureText(part).width;}
+  }
  }
  function box(x,y,w,h,fill='#edf4f8'){
   ctx.beginPath();ctx.roundRect(x,y,w,h,6);ctx.fillStyle=fill;ctx.fill();
@@ -88,7 +110,16 @@ async function cardCanvas({c,holder}){
  y+=124;
  const hint=card?.querySelector('.ocll-recognition')?.textContent;
  if(hint)lines(hint,14,ink);
- if(c.setup)lines('Setup  '+c.setup.replaceAll("'2",'2').replaceAll("'",'′'),15,'#6b437b','#f6f0f8');
+ const diagrams=!document.body.classList.contains('hide-turns');
+ const setup=c.setup&&!document.body.classList.contains('hide-setup');
+ if(setup&&diagrams){
+  const tokens=ocllTokens(setupMoves(c.setup));
+  const rows=Math.ceil(tokens.length/12);
+  box(12,y,386,rows*42+6,'#f6f0f8');
+  text('Setup',18,y+21,14,'#6b437b',true);
+  tokens.forEach((token,i)=>drawMove(token,70+i%12*27,y+3+Math.floor(i/12)*42,27));
+  y+=rows*42+12;
+ }else if(setup)lines('Setup  '+setupMoves(c.setup).replaceAll("'",'′'),15,'#6b437b','#f6f0f8');
 
  const groups=card?Array.from(card.querySelectorAll('.ocll-turn-group'),group=>({
   tokens:ocllTokens(group.querySelector('.ocll-turns').dataset.ocllTurns),
@@ -99,11 +130,18 @@ async function cardCanvas({c,holder}){
   for(let i=0;i<tokens.length;i+=8)chunks.push({tokens:tokens.slice(i,i+8),repeat});
   return chunks;
  });
- for(const diagrams of [false,true]){
+ function drawMove(token,x,y,size){
+  const id=renderTurnDiagram(token).firstChild.getAttribute('href').split('#')[1];
+  ctx.drawImage(sheet,...turnBounds.get(id),x,y,size,size);
+  text(moveText(token),x+size/2,y+size+8,13,ink,false,'center');
+ }
+ if(!diagrams&&card?.hasAttribute('data-oll-case')){
+  lines(card.querySelector('.ocll-alg').textContent,16,ink,'#edf4f8');
+ }else{
   let x=12;
   const height=diagrams?60:32;
   for(const {tokens,repeat} of moves){
-   const labels=tokens.map(t=>moveLabel(t)+(t.turns===3?'′':t.turns===2?'2':''));
+   const labels=tokens.map(t=>moveText(t));
    const value=labels.join(' ');
    ctx.font='16px Maplestory, sans-serif';
    const width=diagrams?tokens.length*39+6:Math.ceil(ctx.measureText(value).width)+16;
@@ -111,11 +149,7 @@ async function cardCanvas({c,holder}){
    if(x+width+gap>398){x=12;y+=height+6;}
    box(x,y,width,height);
    if(diagrams){
-    tokens.forEach((token,i)=>{
-     const id=renderTurnDiagram(token).firstChild.getAttribute('href').split('#')[1];
-     ctx.drawImage(sheet,...turnBounds.get(id),x+3+i*39,y+2,39,39);
-     text(labels[i],x+22.5+i*39,y+49,13,ink,false,'center');
-    });
+    tokens.forEach((token,i)=>drawMove(token,x+3+i*39,y+2,39));
    }else text(value,x+8,y+16,16);
    if(repeat)text(repeat,x+width+4,y+height/2,14);
    x+=width+gap+6;
@@ -137,12 +171,12 @@ async function cardPng(entries){
  await document.fonts.ready;
  const cards=await Promise.all(entries.map(cardCanvas));
  const canvas=document.createElement('canvas');
- canvas.width=cards[0].width;
- canvas.height=cards.reduce((sum,card)=>sum+card.height+16,-16);
+ canvas.width=cards.reduce((sum,card)=>sum+card.width+16,-16);
+ canvas.height=Math.max(...cards.map(card=>card.height));
  const ctx=canvas.getContext('2d');
  ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
- let y=0;
- for(const card of cards){ctx.drawImage(card,0,y);y+=card.height+16;}
+ let x=0;
+ for(const card of cards){ctx.drawImage(card,x,0);x+=card.width+16;}
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG 생성 실패')),'image/png'));
 }
 

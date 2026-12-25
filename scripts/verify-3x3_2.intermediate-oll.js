@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {applyTokens,parseNotation,invertTokens,identityState} from '../vendor/cube/cube-engine.js';
 globalThis.ocllInput=JSON.parse(await readFile(new URL('../data/3x3_2.intermediate/ocll.json',import.meta.url),'utf8'));
 globalThis.cornerInput=JSON.parse(await readFile(new URL('../data/3x3_2.intermediate/corners.json',import.meta.url),'utf8'));
-const {ocllCases,cornerCases}=await import('../src/3x3_2.intermediate/3x3_2.intermediate-oll.js');
+const {ocllCases,cornerCases,edgeCases}=await import('../src/3x3_2.intermediate/3x3_2.intermediate-oll.js');
 assert.deepEqual(ocllCases.map(c=>c.name),['H','Pi','U','T','L','AntiSune','Sune']);
 assert.deepEqual(parseNotation("f f'"),parseNotation("Fw Fw'"),'f retains wide-turn direction');
 assert.deepEqual(ocllCases.find(c=>c.name==='H').tokens,parseNotation("F R U R' U' R U R' U' R U R' U' F'"),'H repeats the four moves three times');
@@ -33,3 +33,16 @@ for(const c of cornerCases){
  for(const [,color,id] of stickers)assert.equal(color,c.start[id]);
 }
 console.log('PASS: both corner cases, recognition, diagrams and solutions');
+
+const pll=JSON.parse(await readFile(new URL('../data/3x3_3.advanced/pll.json',import.meta.url),'utf8'));
+for(const option of [0,1]){
+ for(const c of edgeCases({palette:pll.palette,...pll.cases},{Ua:option,Ub:option,H:option,Z:option})){
+  assert.doesNotMatch(c.algorithm+c.setup,/M2/);
+  const end=c.states.at(-1);
+  for(const id of Object.keys(end)){
+   assert.equal(end[id],end[id[0]+'4'],c.name+' solves every face');
+   if(!/^[FRBL]1$/.test(id))assert.equal(c.start[id],end[id],c.name+' only moves upper edges');
+  }
+ }
+}
+console.log('PASS: both variants for Ua, Ub, H and Z');

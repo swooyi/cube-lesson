@@ -1,8 +1,9 @@
 import {copyButton,addGroupCopy} from '../shared/algorithm.js';
 import {basicSlides,setupLesson} from '../shared/lesson.js';
-import {cornerHtml,cornerCases,ocllHtml,fillOcll,setupOcllPlayer} from './3x3_2.intermediate-oll.js';
+import {renderEdges,cornerHtml,cornerCases,ocllHtml,fillOcll,setupOcllPlayer} from './3x3_2.intermediate-oll.js';
 
 const slides=basicSlides.flatMap(slide=>{
+ if(slide.step===8)return {...slide,kind:'ocll',heading:'엣지 완성하기 / EPLL',subtitle:'Ua, Ub, H, Z',render:renderEdges};
  if(slide.step===7)return {...slide,kind:'ocll',render(content,symbols,printing){
   content.innerHTML=cornerHtml();
   fillOcll(content,symbols,!printing,cornerCases);

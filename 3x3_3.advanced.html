@@ -18,9 +18,15 @@
     <select id="page-picker" aria-label="페이지 선택"></select>
     <span id="counter"></span>
     <button id="next" type="button" aria-label="다음 슬라이드">→</button>
-    <label class="header-symbols"><input id="face-symbols" type="checkbox"> 회전면 기호 표시</label>
-    <button id="shortcuts" type="button">단축키</button>
-    <button id="print-settings" type="button">PDF / 인쇄</button>
+    <div class="lesson-panel" role="group" aria-label="교재 도구">
+      <div class="panel-actions">
+        <button id="shortcuts" type="button">단축키</button>
+        <button id="print-settings" type="button" aria-label="PDF / 인쇄">PDF</button>
+      </div>
+      <label>회전면 기호 표시<input id="face-symbols" type="checkbox" role="switch"></label>
+      <label>회전기호 그림<input type="checkbox" role="switch" data-hide="hide-turns" checked></label>
+      <label>Setup<input type="checkbox" role="switch" data-hide="hide-setup" checked></label>
+    </div>
     <button id="fullscreen" type="button">전체 화면</button>
   </nav>
   <main>
